@@ -1,0 +1,11 @@
+# Compilation
+out/
+*.class
+
+# Fichier de données local de l'application
+taskflow-data.csv
+
+# IDE
+.vscode/
+.idea/
+*.iml
