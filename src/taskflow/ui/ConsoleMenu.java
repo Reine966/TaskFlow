@@ -43,6 +43,7 @@ public class ConsoleMenu {
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Afficher les tâches");
             System.out.println("3. Marquer une tâche comme terminée");
+            System.out.println("4. Modifier la priorité d'une tâche");
             System.out.println("5. Gérer l'échéance d'une tâche");
             System.out.println("6. Sauvegarder");
             System.out.print("Votre choix : ");
@@ -56,6 +57,8 @@ public class ConsoleMenu {
                 new TaskListPrinter().print(taskManager.getTasks());
             } else if (choice.equals("3")) {
                 markTaskDone();
+            } else if (choice.equals("4")) {
+                changeTaskPriority();
             } else if (choice.equals("5")) {
                 manageDueDate();
             } else if (choice.equals("6")) {
@@ -174,6 +177,25 @@ public class ConsoleMenu {
         }
         task.setStatus(Status.TERMINEE);
         System.out.println("Tâche " + task.getId() + " marquée comme terminée : " + task.getTitle());
+    }
+
+    /**
+     * Modifie la priorité de la tâche dont l'identifiant est saisi.
+     * Un identifiant invalide ou inconnu, ou une annulation, ne modifie rien.
+     */
+    private void changeTaskPriority() {
+        Task task = readExistingTask();
+        if (task == null) {
+            return;
+        }
+        System.out.println("Priorité actuelle : " + task.getPriority().getLabel());
+        Priority priority = readPriority();
+        if (priority == null) {
+            System.out.println("Modification annulée. La priorité reste " + task.getPriority().getLabel() + ".");
+            return;
+        }
+        task.setPriority(priority);
+        System.out.println("Priorité de la tâche " + task.getId() + " modifiée : " + priority.getLabel());
     }
 
     /**
