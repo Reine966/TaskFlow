@@ -4,6 +4,7 @@ out/
 
 # Fichier de données local de l'application
 taskflow-data.csv
+taskflow-data.csv.tmp
 
 # IDE
 .vscode/
