@@ -48,6 +48,20 @@ public class TaskManager {
         return task;
     }
 
+    /**
+     * Recherche une tâche par son identifiant.
+     *
+     * @return la tâche correspondante, ou null si aucune tâche n'a cet identifiant
+     */
+    public Task findTask(int id) {
+        for (Task task : tasks) {
+            if (task.getId() == id) {
+                return task;
+            }
+        }
+        return null;
+    }
+
     public List<Task> getTasks() {
         return Collections.unmodifiableList(tasks);
     }
