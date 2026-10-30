@@ -92,7 +92,7 @@ public class ConsoleMenu {
                 System.out.println("Le titre est obligatoire. Corrigez la saisie ou tapez « annuler ».");
                 continue;
             }
-            Priority priority = readPriority();
+            Priority priority = readPriority(Priority.NORMALE);
             if (priority == null) {
                 System.out.println("Ajout annulé.");
                 return;
@@ -114,19 +114,20 @@ public class ConsoleMenu {
     }
 
     /**
-     * Demande la priorité de la tâche. Une saisie vide donne la priorité Normale.
+     * Demande la priorité de la tâche. Une saisie vide donne la priorité par défaut.
      *
+     * @param defaultPriority la priorité utilisée si la saisie est vide
      * @return la priorité choisie, ou null si l'utilisateur annule
      */
-    private Priority readPriority() {
+    private Priority readPriority(Priority defaultPriority) {
         while (true) {
-            System.out.print("Priorité (Basse, Normale, Élevée) [Normale] (ou « annuler ») : ");
+            System.out.print("Priorité (Basse, Normale, Élevée) [" + defaultPriority.getLabel() + "] (ou « annuler ») : ");
             if (!scanner.hasNextLine()) {
                 return null;
             }
             String input = scanner.nextLine().trim();
             if (input.isEmpty()) {
-                return Priority.NORMALE;
+                return defaultPriority;
             }
             if (input.equalsIgnoreCase("annuler")) {
                 return null;
@@ -181,7 +182,7 @@ public class ConsoleMenu {
 
     /**
      * Modifie la priorité de la tâche dont l'identifiant est saisi.
-     * Un identifiant invalide ou inconnu, ou une annulation, ne modifie rien.
+     * Un identifiant invalide ou inconnu, une saisie vide ou une annulation ne modifie rien.
      */
     private void changeTaskPriority() {
         Task task = readExistingTask();
@@ -189,9 +190,13 @@ public class ConsoleMenu {
             return;
         }
         System.out.println("Priorité actuelle : " + task.getPriority().getLabel());
-        Priority priority = readPriority();
+        Priority priority = readPriority(task.getPriority());
         if (priority == null) {
             System.out.println("Modification annulée. La priorité reste " + task.getPriority().getLabel() + ".");
+            return;
+        }
+        if (priority == task.getPriority()) {
+            System.out.println("La priorité reste " + priority.getLabel() + ".");
             return;
         }
         task.setPriority(priority);
