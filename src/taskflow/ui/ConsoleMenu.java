@@ -39,6 +39,7 @@ public class ConsoleMenu {
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Afficher les tâches");
             System.out.println("3. Marquer une tâche comme terminée");
+            System.out.println("5. Gérer l'échéance d'une tâche");
             System.out.print("Votre choix : ");
             if (!scanner.hasNextLine()) {
                 return;
@@ -50,6 +51,8 @@ public class ConsoleMenu {
                 new TaskListPrinter().print(taskManager.getTasks());
             } else if (choice.equals("3")) {
                 markTaskDone();
+            } else if (choice.equals("5")) {
+                manageDueDate();
             }
         }
     }
@@ -144,9 +147,62 @@ public class ConsoleMenu {
      * Un identifiant invalide ou inconnu, ou une tâche déjà terminée, ne modifie rien.
      */
     private void markTaskDone() {
+        Task task = readExistingTask();
+        if (task == null) {
+            return;
+        }
+        if (task.getStatus() == Status.TERMINEE) {
+            System.out.println("La tâche " + task.getId() + " est déjà terminée.");
+            return;
+        }
+        task.setStatus(Status.TERMINEE);
+        System.out.println("Tâche " + task.getId() + " marquée comme terminée : " + task.getTitle());
+    }
+
+    /**
+     * Attribue une échéance à une tâche qui n'en a pas encore.
+     * Une date invalide est refusée et la tâche reste sans échéance.
+     */
+    private void manageDueDate() {
+        Task task = readExistingTask();
+        if (task == null) {
+            return;
+        }
+        if (task.getDueDate() != null) {
+            System.out.println("La tâche " + task.getId() + " a déjà une échéance (" + task.getDueDate() + ").");
+            return;
+        }
+        while (true) {
+            System.out.print("Échéance à attribuer (AAAA-MM-JJ) (ou « annuler ») : ");
+            if (!scanner.hasNextLine()) {
+                return;
+            }
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty() || input.equalsIgnoreCase("annuler")) {
+                System.out.println("Aucune modification : la tâche " + task.getId() + " reste sans échéance.");
+                return;
+            }
+            try {
+                LocalDate dueDate = DueDateParser.parse(input);
+                task.setDueDate(dueDate);
+                System.out.println("Échéance " + dueDate + " attribuée à la tâche " + task.getId() + " : " + task.getTitle());
+                return;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");
+            }
+        }
+    }
+
+    /**
+     * Demande l'identifiant d'une tâche et la recherche.
+     * Affiche un message si la saisie n'est pas un nombre ou si l'identifiant est inconnu.
+     *
+     * @return la tâche trouvée, ou null si elle n'existe pas
+     */
+    private Task readExistingTask() {
         System.out.print("Identifiant de la tâche : ");
         if (!scanner.hasNextLine()) {
-            return;
+            return null;
         }
         String input = scanner.nextLine().trim();
         int id;
@@ -154,19 +210,13 @@ public class ConsoleMenu {
             id = Integer.parseInt(input);
         } catch (NumberFormatException e) {
             System.out.println("Identifiant invalide : « " + input + " ». Saisissez un nombre.");
-            return;
+            return null;
         }
         Task task = taskManager.findTask(id);
         if (task == null) {
             System.out.println("Aucune tâche avec l'identifiant " + id + ".");
-            return;
         }
-        if (task.getStatus() == Status.TERMINEE) {
-            System.out.println("La tâche " + id + " est déjà terminée.");
-            return;
-        }
-        task.setStatus(Status.TERMINEE);
-        System.out.println("Tâche " + id + " marquée comme terminée : " + task.getTitle());
+        return task;
     }
 
     private static String formatDueDate(Task task) {
