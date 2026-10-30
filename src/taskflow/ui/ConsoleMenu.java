@@ -33,6 +33,7 @@ public class ConsoleMenu {
             System.out.println();
             System.out.println("=== TaskFlow ===");
             System.out.println("1. Ajouter une tâche");
+            System.out.println("2. Afficher les tâches");
             System.out.print("Votre choix : ");
             if (!scanner.hasNextLine()) {
                 return;
@@ -40,6 +41,8 @@ public class ConsoleMenu {
             String choice = scanner.nextLine().trim();
             if (choice.equals("1")) {
                 addTask();
+            } else if (choice.equals("2")) {
+                new TaskListPrinter().print(taskManager.getTasks());
             }
         }
     }
