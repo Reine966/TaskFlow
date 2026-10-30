@@ -1,6 +1,7 @@
 package taskflow.ui;
 
 import java.io.Console;
+import java.io.IOException;
 import java.nio.charset.Charset;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -10,6 +11,7 @@ import taskflow.model.Status;
 import taskflow.model.Task;
 import taskflow.service.DueDateParser;
 import taskflow.service.TaskManager;
+import taskflow.storage.TaskStorage;
 
 /**
  * Menu console : lit les choix de l'utilisateur et affiche les résultats.
@@ -17,9 +19,11 @@ import taskflow.service.TaskManager;
 public class ConsoleMenu {
 
     private final TaskManager taskManager;
+    private final TaskStorage taskStorage;
     private final Scanner scanner;
 
-    public ConsoleMenu(TaskManager taskManager) {
+    public ConsoleMenu(TaskManager taskManager, TaskStorage taskStorage) {
+        this.taskStorage = taskStorage;
         this.taskManager = taskManager;
         this.scanner = new Scanner(System.in, inputCharset());
     }
@@ -39,6 +43,7 @@ public class ConsoleMenu {
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Afficher les tâches");
             System.out.println("3. Marquer une tâche comme terminée");
+            System.out.println("6. Sauvegarder");
             System.out.print("Votre choix : ");
             if (!scanner.hasNextLine()) {
                 return;
@@ -50,7 +55,19 @@ public class ConsoleMenu {
                 new TaskListPrinter().print(taskManager.getTasks());
             } else if (choice.equals("3")) {
                 markTaskDone();
+            } else if (choice.equals("6")) {
+                saveTasks();
             }
+        }
+    }
+
+
+    private void saveTasks() {
+        try {
+            taskStorage.save(taskManager.getTasks());
+            System.out.println("Sauvegarde réussie : " + taskManager.getTasks().size() + " tâche(s) enregistrée(s).");
+        } catch (IOException e) {
+            System.out.println("Échec de la sauvegarde : " + e.getMessage());
         }
     }
 

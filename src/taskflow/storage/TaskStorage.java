@@ -1,0 +1,53 @@
+package taskflow.storage;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import taskflow.model.Task;
+
+/**
+ * Écrit les tâches dans un fichier texte UTF-8, à raison d'une tâche par ligne :
+ * identifiant;priorité;échéance;statut;titre
+ *
+ * Le titre est placé en dernier pour qu'il puisse contenir le séparateur « ; ».
+ */
+public class TaskStorage {
+
+    private static final String SEPARATOR = ";";
+
+    private final Path file;
+
+    public TaskStorage(Path file) {
+        this.file = file;
+    }
+
+    /**
+     * Écrit d'abord un fichier temporaire, puis remplace le fichier de données :
+     * un échec en cours d'écriture ne laisse donc jamais un fichier à moitié écrit.
+     *
+     * @throws IOException si l'écriture est impossible
+     */
+    public void save(List<Task> tasks) throws IOException {
+        List<String> lines = new ArrayList<>();
+        for (Task task : tasks) {
+            lines.add(toLine(task));
+        }
+        Path temporaryFile = file.resolveSibling(file.getFileName() + ".tmp");
+        Files.write(temporaryFile, lines, StandardCharsets.UTF_8);
+        Files.move(temporaryFile, file, StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    private String toLine(Task task) {
+        String dueDate = task.getDueDate() == null ? "" : task.getDueDate().toString();
+        return String.join(SEPARATOR,
+                String.valueOf(task.getId()),
+                task.getPriority().name(),
+                dueDate,
+                task.getStatus().name(),
+                task.getTitle());
+    }
+}
