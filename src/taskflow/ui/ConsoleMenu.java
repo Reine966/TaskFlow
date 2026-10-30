@@ -177,10 +177,48 @@ public class ConsoleMenu {
     }
 
     /**
+     * Sous-menu de gestion de l'échéance d'une tâche.
+     */
+    private void manageDueDate() {
+        System.out.println("1. Attribuer une échéance");
+        System.out.println("2. Retirer l'échéance");
+        System.out.print("Votre choix (ou « annuler ») : ");
+        if (!scanner.hasNextLine()) {
+            return;
+        }
+        String choice = scanner.nextLine().trim();
+        if (choice.equals("1")) {
+            assignDueDate();
+        } else if (choice.equals("2")) {
+            removeDueDate();
+        } else if (!choice.equalsIgnoreCase("annuler")) {
+            System.out.println("Choix invalide : « " + choice + " ». Aucune modification.");
+        }
+    }
+
+    /**
+     * Retire l'échéance de la tâche dont l'identifiant est saisi.
+     * Un identifiant invalide ou inconnu, ou une tâche sans échéance, ne modifie rien.
+     */
+    private void removeDueDate() {
+        Task task = readExistingTask();
+        if (task == null) {
+            return;
+        }
+        LocalDate dueDate = task.getDueDate();
+        if (dueDate == null) {
+            System.out.println("La tâche " + task.getId() + " n'a pas d'échéance : rien à retirer.");
+            return;
+        }
+        task.setDueDate(null);
+        System.out.println("Échéance " + dueDate + " retirée de la tâche " + task.getId() + " : " + task.getTitle());
+    }
+
+    /**
      * Attribue une échéance à une tâche qui n'en a pas encore.
      * Une date invalide est refusée et la tâche reste sans échéance.
      */
-    private void manageDueDate() {
+    private void assignDueDate() {
         Task task = readExistingTask();
         if (task == null) {
             return;
