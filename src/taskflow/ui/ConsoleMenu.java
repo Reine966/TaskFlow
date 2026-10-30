@@ -206,32 +206,39 @@ public class ConsoleMenu {
     }
 
     /**
-     * Attribue une échéance à une tâche qui n'en a pas encore.
-     * Une date invalide est refusée et la tâche reste sans échéance.
+     * Attribue une échéance à une tâche qui n'en a pas, ou remplace son échéance actuelle.
+     * Une date invalide est refusée et l'échéance actuelle reste inchangée.
      */
     private void manageDueDate() {
         Task task = readExistingTask();
         if (task == null) {
             return;
         }
-        if (task.getDueDate() != null) {
-            System.out.println("La tâche " + task.getId() + " a déjà une échéance (" + task.getDueDate() + ").");
-            return;
+        LocalDate currentDueDate = task.getDueDate();
+        if (currentDueDate != null) {
+            System.out.println("Échéance actuelle de la tâche " + task.getId() + " : " + currentDueDate);
         }
         while (true) {
-            System.out.print("Échéance à attribuer (AAAA-MM-JJ) (ou « annuler ») : ");
+            System.out.print((currentDueDate == null ? "Échéance à attribuer" : "Nouvelle échéance")
+                    + " (AAAA-MM-JJ) (ou « annuler ») : ");
             if (!scanner.hasNextLine()) {
                 return;
             }
             String input = scanner.nextLine().trim();
             if (input.isEmpty() || input.equalsIgnoreCase("annuler")) {
-                System.out.println("Aucune modification : la tâche " + task.getId() + " reste sans échéance.");
+                System.out.println("Aucune modification : la tâche " + task.getId()
+                        + (currentDueDate == null ? " reste sans échéance." : " garde l'échéance " + currentDueDate + "."));
                 return;
             }
             try {
                 LocalDate dueDate = DueDateParser.parse(input);
                 task.setDueDate(dueDate);
-                System.out.println("Échéance " + dueDate + " attribuée à la tâche " + task.getId() + " : " + task.getTitle());
+                if (currentDueDate == null) {
+                    System.out.println("Échéance " + dueDate + " attribuée à la tâche " + task.getId() + " : " + task.getTitle());
+                } else {
+                    System.out.println("Échéance de la tâche " + task.getId() + " modifiée : " + currentDueDate
+                            + " remplacée par " + dueDate + " (" + task.getTitle() + ")");
+                }
                 return;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");
