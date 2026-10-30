@@ -11,6 +11,6 @@ Application Java en console pour gérer une liste de tâches (INF1763 - Mini-pro
 ## Compiler et exécuter
 Depuis la racine du projet :
 ```
-javac -encoding UTF-8 -d out src/taskflow/Main.java
+javac -encoding UTF-8 -d out -sourcepath src src/taskflow/Main.java
 java -cp out taskflow.Main
 ```
