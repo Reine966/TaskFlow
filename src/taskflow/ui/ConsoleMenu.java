@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.util.Optional;
 import java.util.Scanner;
 import taskflow.model.Priority;
+import taskflow.model.Status;
 import taskflow.model.Task;
 import taskflow.service.DueDateParser;
 import taskflow.service.TaskManager;
@@ -37,6 +38,7 @@ public class ConsoleMenu {
             System.out.println("=== TaskFlow ===");
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Afficher les tâches");
+            System.out.println("3. Marquer une tâche comme terminée");
             System.out.print("Votre choix : ");
             if (!scanner.hasNextLine()) {
                 return;
@@ -46,6 +48,8 @@ public class ConsoleMenu {
                 addTask();
             } else if (choice.equals("2")) {
                 new TaskListPrinter().print(taskManager.getTasks());
+            } else if (choice.equals("3")) {
+                markTaskDone();
             }
         }
     }
@@ -133,6 +137,36 @@ public class ConsoleMenu {
                 System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");
             }
         }
+    }
+
+    /**
+     * Passe au statut Terminée la tâche dont l'identifiant est saisi.
+     * Un identifiant invalide ou inconnu, ou une tâche déjà terminée, ne modifie rien.
+     */
+    private void markTaskDone() {
+        System.out.print("Identifiant de la tâche : ");
+        if (!scanner.hasNextLine()) {
+            return;
+        }
+        String input = scanner.nextLine().trim();
+        int id;
+        try {
+            id = Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            System.out.println("Identifiant invalide : « " + input + " ». Saisissez un nombre.");
+            return;
+        }
+        Task task = taskManager.findTask(id);
+        if (task == null) {
+            System.out.println("Aucune tâche avec l'identifiant " + id + ".");
+            return;
+        }
+        if (task.getStatus() == Status.TERMINEE) {
+            System.out.println("La tâche " + id + " est déjà terminée.");
+            return;
+        }
+        task.setStatus(Status.TERMINEE);
+        System.out.println("Tâche " + id + " marquée comme terminée : " + task.getTitle());
     }
 
     private static String formatDueDate(Task task) {
