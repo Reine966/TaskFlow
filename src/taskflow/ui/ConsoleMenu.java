@@ -3,6 +3,7 @@ package taskflow.ui;
 import java.io.Console;
 import java.nio.charset.Charset;
 import java.util.Scanner;
+import taskflow.model.Priority;
 import taskflow.model.Task;
 import taskflow.service.TaskManager;
 
@@ -54,13 +55,49 @@ public class ConsoleMenu {
                 System.out.println("Ajout annulé.");
                 return;
             }
+            if (title.isBlank()) {
+                System.out.println("Le titre est obligatoire. Corrigez la saisie ou tapez « annuler ».");
+                continue;
+            }
+            Priority priority = readPriority();
+            if (priority == null) {
+                System.out.println("Ajout annulé.");
+                return;
+            }
             try {
-                Task task = taskManager.addTask(title);
-                System.out.println("Tâche ajoutée avec l'identifiant " + task.getId() + " : " + task.getTitle());
+                Task task = taskManager.addTask(title, priority);
+                System.out.println("Tâche ajoutée avec l'identifiant " + task.getId() + " : " + task.getTitle()
+                        + " (priorité " + task.getPriority().getLabel() + ")");
                 return;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");
             }
+        }
+    }
+
+    /**
+     * Demande la priorité de la tâche. Une saisie vide donne la priorité Normale.
+     *
+     * @return la priorité choisie, ou null si l'utilisateur annule
+     */
+    private Priority readPriority() {
+        while (true) {
+            System.out.print("Priorité (Basse, Normale, Élevée) [Normale] (ou « annuler ») : ");
+            if (!scanner.hasNextLine()) {
+                return null;
+            }
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty()) {
+                return Priority.NORMALE;
+            }
+            if (input.equalsIgnoreCase("annuler")) {
+                return null;
+            }
+            Priority priority = Priority.fromLabel(input);
+            if (priority != null) {
+                return priority;
+            }
+            System.out.println("Priorité invalide : « " + input + " ». Choisissez Basse, Normale ou Élevée, ou tapez « annuler ».");
         }
     }
 }

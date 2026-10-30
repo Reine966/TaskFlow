@@ -17,4 +17,19 @@ public enum Priority {
     public String getLabel() {
         return label;
     }
+
+    /**
+     * Retrouve une priorité à partir de son libellé (« Élevée ») ou de son nom
+     * (« ELEVEE »), sans tenir compte des majuscules.
+     *
+     * @return la priorité correspondante, ou null si la saisie ne correspond à aucune
+     */
+    public static Priority fromLabel(String text) {
+        for (Priority priority : values()) {
+            if (priority.label.equalsIgnoreCase(text) || priority.name().equalsIgnoreCase(text)) {
+                return priority;
+            }
+        }
+        return null;
+    }
 }

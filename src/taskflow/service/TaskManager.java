@@ -22,7 +22,16 @@ public class TaskManager {
      * @throws IllegalArgumentException si le titre est vide
      */
     public Task addTask(String title) {
-        Task task = new Task(nextId, title, Priority.NORMALE, null, Status.A_FAIRE);
+        return addTask(title, Priority.NORMALE);
+    }
+
+    /**
+     * Crée une tâche avec la priorité choisie, aucune échéance et statut À faire.
+     *
+     * @throws IllegalArgumentException si le titre est vide
+     */
+    public Task addTask(String title, Priority priority) {
+        Task task = new Task(nextId, title, priority, null, Status.A_FAIRE);
         tasks.add(task);
         nextId++;
         return task;
