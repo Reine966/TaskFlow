@@ -36,6 +36,10 @@ public class Task {
         return priority;
     }
 
+    public void setPriority(Priority priority) {
+        this.priority = priority;
+    }
+
     public LocalDate getDueDate() {
         return dueDate;
     }

@@ -43,6 +43,7 @@ public class ConsoleMenu {
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Afficher les tâches");
             System.out.println("3. Marquer une tâche comme terminée");
+            System.out.println("4. Modifier la priorité d'une tâche");
             System.out.println("5. Gérer l'échéance d'une tâche");
             System.out.println("6. Sauvegarder");
             System.out.print("Votre choix : ");
@@ -56,6 +57,8 @@ public class ConsoleMenu {
                 new TaskListPrinter().print(taskManager.getTasks());
             } else if (choice.equals("3")) {
                 markTaskDone();
+            } else if (choice.equals("4")) {
+                changeTaskPriority();
             } else if (choice.equals("5")) {
                 manageDueDate();
             } else if (choice.equals("6")) {
@@ -70,7 +73,9 @@ public class ConsoleMenu {
             taskStorage.save(taskManager.getTasks());
             System.out.println("Sauvegarde réussie : " + taskManager.getTasks().size() + " tâche(s) enregistrée(s).");
         } catch (IOException e) {
-            System.out.println("Échec de la sauvegarde : " + e.getMessage());
+            System.out.println("Échec de la sauvegarde : impossible d'écrire dans " + taskStorage.getFile() + ".");
+            System.out.println("Vérifiez que le fichier n'est pas en lecture seule ni ouvert dans un autre programme.");
+            System.out.println("Vos tâches restent en mémoire : vous pouvez réessayer.");
         }
     }
 
@@ -89,7 +94,7 @@ public class ConsoleMenu {
                 System.out.println("Le titre est obligatoire. Corrigez la saisie ou tapez « annuler ».");
                 continue;
             }
-            Priority priority = readPriority();
+            Priority priority = readPriority(Priority.NORMALE);
             if (priority == null) {
                 System.out.println("Ajout annulé.");
                 return;
@@ -111,19 +116,20 @@ public class ConsoleMenu {
     }
 
     /**
-     * Demande la priorité de la tâche. Une saisie vide donne la priorité Normale.
+     * Demande la priorité de la tâche. Une saisie vide donne la priorité par défaut.
      *
+     * @param defaultPriority la priorité utilisée si la saisie est vide
      * @return la priorité choisie, ou null si l'utilisateur annule
      */
-    private Priority readPriority() {
+    private Priority readPriority(Priority defaultPriority) {
         while (true) {
-            System.out.print("Priorité (Basse, Normale, Élevée) [Normale] (ou « annuler ») : ");
+            System.out.print("Priorité (Basse, Normale, Élevée) [" + defaultPriority.getLabel() + "] (ou « annuler ») : ");
             if (!scanner.hasNextLine()) {
                 return null;
             }
             String input = scanner.nextLine().trim();
             if (input.isEmpty()) {
-                return Priority.NORMALE;
+                return defaultPriority;
             }
             if (input.equalsIgnoreCase("annuler")) {
                 return null;
@@ -177,10 +183,33 @@ public class ConsoleMenu {
     }
 
     /**
+     * Modifie la priorité de la tâche dont l'identifiant est saisi.
+     * Un identifiant invalide ou inconnu, une saisie vide ou une annulation ne modifie rien.
+     */
+    private void changeTaskPriority() {
+        Task task = readExistingTask();
+        if (task == null) {
+            return;
+        }
+        System.out.println("Priorité actuelle : " + task.getPriority().getLabel());
+        Priority priority = readPriority(task.getPriority());
+        if (priority == null) {
+            System.out.println("Modification annulée. La priorité reste " + task.getPriority().getLabel() + ".");
+            return;
+        }
+        if (priority == task.getPriority()) {
+            System.out.println("La priorité reste " + priority.getLabel() + ".");
+            return;
+        }
+        task.setPriority(priority);
+        System.out.println("Priorité de la tâche " + task.getId() + " modifiée : " + priority.getLabel());
+    }
+
+    /**
      * Sous-menu de gestion de l'échéance d'une tâche.
      */
     private void manageDueDate() {
-        System.out.println("1. Attribuer une échéance");
+        System.out.println("1. Attribuer ou modifier l'échéance");
         System.out.println("2. Retirer l'échéance");
         System.out.print("Votre choix (ou « annuler ») : ");
         if (!scanner.hasNextLine()) {
@@ -215,32 +244,39 @@ public class ConsoleMenu {
     }
 
     /**
-     * Attribue une échéance à une tâche qui n'en a pas encore.
-     * Une date invalide est refusée et la tâche reste sans échéance.
+     * Attribue une échéance à une tâche qui n'en a pas, ou remplace son échéance actuelle.
+     * Une date invalide est refusée et l'échéance actuelle reste inchangée.
      */
     private void assignDueDate() {
         Task task = readExistingTask();
         if (task == null) {
             return;
         }
-        if (task.getDueDate() != null) {
-            System.out.println("La tâche " + task.getId() + " a déjà une échéance (" + task.getDueDate() + ").");
-            return;
+        LocalDate currentDueDate = task.getDueDate();
+        if (currentDueDate != null) {
+            System.out.println("Échéance actuelle de la tâche " + task.getId() + " : " + currentDueDate);
         }
         while (true) {
-            System.out.print("Échéance à attribuer (AAAA-MM-JJ) (ou « annuler ») : ");
+            System.out.print((currentDueDate == null ? "Échéance à attribuer" : "Nouvelle échéance")
+                    + " (AAAA-MM-JJ) (ou « annuler ») : ");
             if (!scanner.hasNextLine()) {
                 return;
             }
             String input = scanner.nextLine().trim();
             if (input.isEmpty() || input.equalsIgnoreCase("annuler")) {
-                System.out.println("Aucune modification : la tâche " + task.getId() + " reste sans échéance.");
+                System.out.println("Aucune modification : la tâche " + task.getId()
+                        + (currentDueDate == null ? " reste sans échéance." : " garde l'échéance " + currentDueDate + "."));
                 return;
             }
             try {
                 LocalDate dueDate = DueDateParser.parse(input);
                 task.setDueDate(dueDate);
-                System.out.println("Échéance " + dueDate + " attribuée à la tâche " + task.getId() + " : " + task.getTitle());
+                if (currentDueDate == null) {
+                    System.out.println("Échéance " + dueDate + " attribuée à la tâche " + task.getId() + " : " + task.getTitle());
+                } else {
+                    System.out.println("Échéance de la tâche " + task.getId() + " modifiée : " + currentDueDate
+                            + " remplacée par " + dueDate + " (" + task.getTitle() + ")");
+                }
                 return;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");

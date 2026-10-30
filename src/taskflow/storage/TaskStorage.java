@@ -37,8 +37,16 @@ public class TaskStorage {
             lines.add(toLine(task));
         }
         Path temporaryFile = file.resolveSibling(file.getFileName() + ".tmp");
-        Files.write(temporaryFile, lines, StandardCharsets.UTF_8);
-        Files.move(temporaryFile, file, StandardCopyOption.REPLACE_EXISTING);
+        try {
+            Files.write(temporaryFile, lines, StandardCharsets.UTF_8);
+            Files.move(temporaryFile, file, StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(temporaryFile);
+        }
+    }
+
+    public Path getFile() {
+        return file;
     }
 
     private String toLine(Task task) {
