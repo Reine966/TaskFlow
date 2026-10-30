@@ -70,7 +70,9 @@ public class ConsoleMenu {
             taskStorage.save(taskManager.getTasks());
             System.out.println("Sauvegarde réussie : " + taskManager.getTasks().size() + " tâche(s) enregistrée(s).");
         } catch (IOException e) {
-            System.out.println("Échec de la sauvegarde : " + e.getMessage());
+            System.out.println("Échec de la sauvegarde : impossible d'écrire dans " + taskStorage.getFile() + ".");
+            System.out.println("Vérifiez que le fichier n'est pas en lecture seule ni ouvert dans un autre programme.");
+            System.out.println("Vos tâches restent en mémoire : vous pouvez réessayer.");
         }
     }
 
