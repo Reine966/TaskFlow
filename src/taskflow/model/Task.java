@@ -47,4 +47,8 @@ public class Task {
     public void setStatus(Status status) {
         this.status = status;
     }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
 }
