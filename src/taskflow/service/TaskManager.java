@@ -1,5 +1,6 @@
 package taskflow.service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -31,7 +32,17 @@ public class TaskManager {
      * @throws IllegalArgumentException si le titre est vide
      */
     public Task addTask(String title, Priority priority) {
-        Task task = new Task(nextId, title, priority, null, Status.A_FAIRE);
+        return addTask(title, priority, null);
+    }
+
+    /**
+     * Crée une tâche avec la priorité et l'échéance choisies, et le statut À faire.
+     *
+     * @param dueDate l'échéance, ou null si la tâche n'en a pas
+     * @throws IllegalArgumentException si le titre est vide
+     */
+    public Task addTask(String title, Priority priority, LocalDate dueDate) {
+        Task task = new Task(nextId, title, priority, dueDate, Status.A_FAIRE);
         tasks.add(task);
         nextId++;
         return task;

@@ -3,9 +3,12 @@ package taskflow.ui;
 import java.io.Console;
 import java.io.IOException;
 import java.nio.charset.Charset;
+import java.time.LocalDate;
+import java.util.Optional;
 import java.util.Scanner;
 import taskflow.model.Priority;
 import taskflow.model.Task;
+import taskflow.service.DueDateParser;
 import taskflow.service.TaskManager;
 import taskflow.storage.TaskStorage;
 
@@ -37,6 +40,7 @@ public class ConsoleMenu {
             System.out.println();
             System.out.println("=== TaskFlow ===");
             System.out.println("1. Ajouter une tâche");
+            System.out.println("2. Afficher les tâches");
             System.out.println("6. Sauvegarder");
             System.out.print("Votre choix : ");
             if (!scanner.hasNextLine()) {
@@ -45,11 +49,14 @@ public class ConsoleMenu {
             String choice = scanner.nextLine().trim();
             if (choice.equals("1")) {
                 addTask();
+            } else if (choice.equals("2")) {
+                new TaskListPrinter().print(taskManager.getTasks());
             } else if (choice.equals("6")) {
                 saveTasks();
             }
         }
     }
+
 
     private void saveTasks() {
         try {
@@ -80,10 +87,15 @@ public class ConsoleMenu {
                 System.out.println("Ajout annulé.");
                 return;
             }
+            Optional<LocalDate> dueDate = readDueDate();
+            if (dueDate == null) {
+                System.out.println("Ajout annulé.");
+                return;
+            }
             try {
-                Task task = taskManager.addTask(title, priority);
+                Task task = taskManager.addTask(title, priority, dueDate.orElse(null));
                 System.out.println("Tâche ajoutée avec l'identifiant " + task.getId() + " : " + task.getTitle()
-                        + " (priorité " + task.getPriority().getLabel() + ")");
+                        + " (priorité " + task.getPriority().getLabel() + ", " + formatDueDate(task) + ")");
                 return;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");
@@ -115,5 +127,32 @@ public class ConsoleMenu {
             }
             System.out.println("Priorité invalide : « " + input + " ». Choisissez Basse, Normale ou Élevée, ou tapez « annuler ».");
         }
+    }
+
+    /**
+     * Demande l'échéance de la tâche. Une saisie vide signifie « aucune échéance ».
+     *
+     * @return la date choisie, Optional.empty() si aucune échéance, ou null si l'utilisateur annule
+     */
+    private Optional<LocalDate> readDueDate() {
+        while (true) {
+            System.out.print("Échéance (AAAA-MM-JJ) [aucune] (ou « annuler ») : ");
+            if (!scanner.hasNextLine()) {
+                return null;
+            }
+            String input = scanner.nextLine().trim();
+            if (input.equalsIgnoreCase("annuler")) {
+                return null;
+            }
+            try {
+                return Optional.ofNullable(DueDateParser.parse(input));
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");
+            }
+        }
+    }
+
+    private static String formatDueDate(Task task) {
+        return task.getDueDate() == null ? "aucune échéance" : "échéance " + task.getDueDate();
     }
 }
