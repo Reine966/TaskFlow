@@ -71,12 +71,13 @@ public class TaskManager {
     public void loadStorageLines(Stream<String> lines) {
         lines.forEach(
             line -> {
-                String [] con = line.split(";", -1);
+                String [] con = line.split("(?<!\\\\);", -1);
                 
                 Priority priority = Priority.fromLabel(con[1]);
                 LocalDate date = DueDateParser.parse(con[2]);
                 Status status = Status.parse(con[3]);
                 String title = con[4];
+                title = con[4].replace("\\;", ";");
                 
                 Task task = addTask(title, priority, date);
                 task.setStatus(status);

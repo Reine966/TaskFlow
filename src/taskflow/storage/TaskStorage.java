@@ -64,11 +64,25 @@ public class TaskStorage {
 
     private String toLine(Task task) {
         String dueDate = task.getDueDate() == null ? "" : task.getDueDate().toString();
+
+        StringBuilder sb = new StringBuilder();
+        String name = task.getTitle();
+
+        for (int i = 0; i < name.length(); i++) {
+            char current = name.charAt(i);
+
+            if (current == ';') {
+                sb.append('\\');
+            }
+
+            sb.append(current);
+        }
+
         return String.join(SEPARATOR,
                 String.valueOf(task.getId()),
                 task.getPriority().name(),
                 dueDate,
                 task.getStatus().name(),
-                task.getTitle());
+                sb.toString());
     }
 }
