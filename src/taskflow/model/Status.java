@@ -18,9 +18,9 @@ public enum Status {
     }
 
     public static Status parse(String text) {
-        for (Status priority : values()) {
-            if (priority.label.equalsIgnoreCase(text) || priority.name().equalsIgnoreCase(text)) {
-                return priority;
+        for (Status status : values()) {
+            if (status.label.equalsIgnoreCase(text) || status.name().equalsIgnoreCase(text)) {
+                return status;
             }
         }
         return null;
