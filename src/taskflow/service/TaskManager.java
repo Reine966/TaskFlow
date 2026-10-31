@@ -75,9 +75,11 @@ public class TaskManager {
                 
                 Priority priority = Priority.fromLabel(con[1]);
                 LocalDate date = DueDateParser.parse(con[2]);
+                Status status = Status.parse(con[3]);
                 String title = con[4];
                 
-                addTask(title, priority, date);
+                Task task = addTask(title, priority, date);
+                task.setStatus(status);
             }
         );
     }
