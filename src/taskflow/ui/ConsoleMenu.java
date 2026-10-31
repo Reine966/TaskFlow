@@ -25,6 +25,7 @@ public class ConsoleMenu {
     public ConsoleMenu(TaskManager taskManager, TaskStorage taskStorage) {
         this.taskStorage = taskStorage;
         this.taskManager = taskManager;
+        this.taskManager.loadStorageLines(this.taskStorage.getLines());
         this.scanner = new Scanner(System.in, inputCharset());
     }
 

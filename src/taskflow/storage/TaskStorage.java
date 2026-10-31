@@ -8,6 +8,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import taskflow.model.Task;
+import java.util.stream.Stream;
 
 /**
  * Écrit les tâches dans un fichier texte UTF-8, à raison d'une tâche par ligne :
@@ -23,6 +24,18 @@ public class TaskStorage {
 
     public TaskStorage(Path file) {
         this.file = file;
+    }
+
+    public Stream<String> getLines(){
+        try {
+            if (Files.exists(file)) {
+                return Files.lines(file);
+            }
+        } catch (IOException e) {
+            return Stream.empty();
+        }
+
+        return Stream.empty();
     }
 
     /**
