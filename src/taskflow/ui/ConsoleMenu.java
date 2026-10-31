@@ -65,9 +65,11 @@ public class ConsoleMenu {
             } else if (choice.equals("6")) {
                 saveTasks();
             } else if (choice.equals("0")) {
-                if (quit() == true) {
+                if (quit()) {
                     break;
                 }
+            } else {
+                System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");                   
             }
         }
     }
@@ -75,13 +77,14 @@ public class ConsoleMenu {
     private boolean quit() {
         int size = taskManager.getTasks().size();
         if (size > 0) {
-            System.out.println("Il existe " + size + " tâche(s) non sauvegardée(s).");
+            System.out.println("Il existe " + size + " tâche(s).");
             System.out.print("Voulez-vous sauvegarder avant de quitter ? (O/N) : ");
 
             while (true) {
                 String choice = scanner.nextLine().trim();
                 if (choice.equalsIgnoreCase("O")) {
-                    return false;
+                    saveTasks();
+                    break;
                 } else if (choice.equalsIgnoreCase("N")) {
                     break;
                 } else {
