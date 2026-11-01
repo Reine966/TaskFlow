@@ -69,7 +69,7 @@ public class TaskManager {
     }
 
     public void loadStorageLines(Stream<String> lines) {
-        int idMax = nextId;
+        int idMax = nextId - 1;
         for (String line : (Iterable<String>) lines::iterator) {
             String[] con = line.split("(?<!\\\\);", -1);
 
