@@ -26,13 +26,17 @@ public class TaskStorage {
         this.file = file;
     }
 
+    /**
+     * @return les lignes du fichier de données, ou aucune ligne si le fichier est absent
+     * @throws CorruptedDataException si le fichier existe, mais ne peut pas être ouvert
+     */
     public Stream<String> getLines(){
         try {
             if (Files.exists(file)) {
                 return Files.lines(file);
             }
         } catch (IOException e) {
-            return Stream.empty();
+            throw new CorruptedDataException("lecture impossible.", e);
         }
 
         return Stream.empty();
