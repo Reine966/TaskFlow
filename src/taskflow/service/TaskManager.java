@@ -69,19 +69,23 @@ public class TaskManager {
     }
 
     public void loadStorageLines(Stream<String> lines) {
-        lines.forEach(
-            line -> {
-                String [] con = line.split("(?<!\\\\);", -1);
-                
-                Priority priority = Priority.fromLabel(con[1]);
-                LocalDate date = DueDateParser.parse(con[2]);
-                Status status = Status.parse(con[3]);
-                String title = con[4];
-                title = con[4].replace("\\;", ";");
-                
-                Task task = addTask(title, priority, date);
-                task.setStatus(status);
-            }
-        );
+        int idMax = nextId - 1;
+        for (String line : (Iterable<String>) lines::iterator) {
+            String[] con = line.split("(?<!\\\\);", -1);
+
+            int id = Integer.parseInt(con[0]);
+            Priority priority = Priority.fromLabel(con[1]);
+            LocalDate date = DueDateParser.parse(con[2]);
+            Status status = Status.parse(con[3]);
+            String title = con[4].replace("\\;", ";");
+
+            idMax = Math.max(idMax, id);
+
+            nextId = id;
+            Task task = addTask(title, priority, date);
+            task.setStatus(status);
+        }
+
+        nextId = idMax + 1;
     }
 }
