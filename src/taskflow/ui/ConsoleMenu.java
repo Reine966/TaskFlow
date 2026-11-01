@@ -41,6 +41,7 @@ public class ConsoleMenu {
         while (true) {
             System.out.println();
             System.out.println("=== TaskFlow ===");
+            System.out.println("0. Quitter");
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Afficher les tâches");
             System.out.println("3. Marquer une tâche comme terminée");
@@ -64,10 +65,37 @@ public class ConsoleMenu {
                 manageDueDate();
             } else if (choice.equals("6")) {
                 saveTasks();
+            } else if (choice.equals("0")) {
+                if (quit()) {
+                    break;
+                }
+            } else {
+                System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");                   
             }
         }
     }
 
+    private boolean quit() {
+        int size = taskManager.getTasks().size();
+        if (size > 0) {
+            System.out.println("Il existe " + size + " tâche(s).");
+            System.out.print("Voulez-vous sauvegarder avant de quitter ? (O/N) : ");
+
+            while (true) {
+                String choice = scanner.nextLine().trim();
+                if (choice.equalsIgnoreCase("O")) {
+                    saveTasks();
+                    break;
+                } else if (choice.equalsIgnoreCase("N")) {
+                    break;
+                } else {
+                    System.out.print("Choix invalide : « " + choice + " ». Répondez O ou N : ");
+                }
+            }
+        }
+        System.out.println("Au revoir!");
+        return true;
+    }
 
     private void saveTasks() {
         try {
