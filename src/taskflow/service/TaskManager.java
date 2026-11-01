@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Stream;
+
 import taskflow.model.Priority;
 import taskflow.model.Status;
 import taskflow.model.Task;
@@ -64,5 +66,22 @@ public class TaskManager {
 
     public List<Task> getTasks() {
         return Collections.unmodifiableList(tasks);
+    }
+
+    public void loadStorageLines(Stream<String> lines) {
+        lines.forEach(
+            line -> {
+                String [] con = line.split("(?<!\\\\);", -1);
+                
+                Priority priority = Priority.fromLabel(con[1]);
+                LocalDate date = DueDateParser.parse(con[2]);
+                Status status = Status.parse(con[3]);
+                String title = con[4];
+                title = con[4].replace("\\;", ";");
+                
+                Task task = addTask(title, priority, date);
+                task.setStatus(status);
+            }
+        );
     }
 }
