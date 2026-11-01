@@ -26,4 +26,4 @@ identifiant;priorité;échéance;statut;titre
 ```
 - `priorité` vaut `BASSE`, `NORMALE` ou `ELEVEE`, et `statut` vaut `A_FAIRE` ou `TERMINEE`.
 - `échéance` est au format AAAA-MM-JJ, ou vide si la tâche n'en a pas.
-- Le titre est le dernier champ et peut donc contenir `;`. Si c'est le cas, TaskFlow sauvegarder la les `;` en `\;`.
+- Le titre est le dernier champ et peut donc contenir `;`. Si c'est le cas, TaskFlow sauvegarder les `;` en `\;`.
