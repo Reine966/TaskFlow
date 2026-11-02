@@ -25,6 +25,7 @@ public class ConsoleMenu {
     public ConsoleMenu(TaskManager taskManager, TaskStorage taskStorage) {
         this.taskStorage = taskStorage;
         this.taskManager = taskManager;
+        this.taskManager.loadStorageLines(this.taskStorage.getLines());
         this.scanner = new Scanner(System.in, inputCharset());
     }
 
@@ -40,6 +41,7 @@ public class ConsoleMenu {
         while (true) {
             System.out.println();
             System.out.println("=== TaskFlow ===");
+            System.out.println("0. Quitter");
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Afficher les tâches");
             System.out.println("3. Marquer une tâche comme terminée");
@@ -63,10 +65,37 @@ public class ConsoleMenu {
                 manageDueDate();
             } else if (choice.equals("6")) {
                 saveTasks();
+            } else if (choice.equals("0")) {
+                if (quit()) {
+                    break;
+                }
+            } else {
+                System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");                   
             }
         }
     }
 
+    private boolean quit() {
+        int size = taskManager.getTasks().size();
+        if (size > 0) {
+            System.out.println("Il existe " + size + " tâche(s).");
+            System.out.print("Voulez-vous sauvegarder avant de quitter ? (O/N) : ");
+
+            while (true) {
+                String choice = scanner.nextLine().trim();
+                if (choice.equalsIgnoreCase("O")) {
+                    saveTasks();
+                    break;
+                } else if (choice.equalsIgnoreCase("N")) {
+                    break;
+                } else {
+                    System.out.print("Choix invalide : « " + choice + " ». Répondez O ou N : ");
+                }
+            }
+        }
+        System.out.println("Au revoir!");
+        return true;
+    }
 
     private void saveTasks() {
         try {
@@ -206,10 +235,48 @@ public class ConsoleMenu {
     }
 
     /**
+     * Sous-menu de gestion de l'échéance d'une tâche.
+     */
+    private void manageDueDate() {
+        System.out.println("1. Attribuer ou modifier l'échéance");
+        System.out.println("2. Retirer l'échéance");
+        System.out.print("Votre choix (ou « annuler ») : ");
+        if (!scanner.hasNextLine()) {
+            return;
+        }
+        String choice = scanner.nextLine().trim();
+        if (choice.equals("1")) {
+            assignDueDate();
+        } else if (choice.equals("2")) {
+            removeDueDate();
+        } else if (!choice.equalsIgnoreCase("annuler")) {
+            System.out.println("Choix invalide : « " + choice + " ». Aucune modification.");
+        }
+    }
+
+    /**
+     * Retire l'échéance de la tâche dont l'identifiant est saisi.
+     * Un identifiant invalide ou inconnu, ou une tâche sans échéance, ne modifie rien.
+     */
+    private void removeDueDate() {
+        Task task = readExistingTask();
+        if (task == null) {
+            return;
+        }
+        LocalDate dueDate = task.getDueDate();
+        if (dueDate == null) {
+            System.out.println("La tâche " + task.getId() + " n'a pas d'échéance : rien à retirer.");
+            return;
+        }
+        task.setDueDate(null);
+        System.out.println("Échéance " + dueDate + " retirée de la tâche " + task.getId() + " : " + task.getTitle());
+    }
+
+    /**
      * Attribue une échéance à une tâche qui n'en a pas, ou remplace son échéance actuelle.
      * Une date invalide est refusée et l'échéance actuelle reste inchangée.
      */
-    private void manageDueDate() {
+    private void assignDueDate() {
         Task task = readExistingTask();
         if (task == null) {
             return;

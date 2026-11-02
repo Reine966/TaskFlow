@@ -8,6 +8,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import taskflow.model.Task;
+import java.util.stream.Stream;
 
 /**
  * Écrit les tâches dans un fichier texte UTF-8, à raison d'une tâche par ligne :
@@ -23,6 +24,22 @@ public class TaskStorage {
 
     public TaskStorage(Path file) {
         this.file = file;
+    }
+
+    /**
+     * @return les lignes du fichier de données, ou aucune ligne si le fichier est absent
+     * @throws CorruptedDataException si le fichier existe, mais ne peut pas être ouvert
+     */
+    public Stream<String> getLines(){
+        try {
+            if (Files.exists(file)) {
+                return Files.lines(file);
+            }
+        } catch (IOException e) {
+            throw new CorruptedDataException("lecture impossible.", e);
+        }
+
+        return Stream.empty();
     }
 
     /**
@@ -51,11 +68,25 @@ public class TaskStorage {
 
     private String toLine(Task task) {
         String dueDate = task.getDueDate() == null ? "" : task.getDueDate().toString();
+
+        StringBuilder sb = new StringBuilder();
+        String name = task.getTitle();
+
+        for (int i = 0; i < name.length(); i++) {
+            char current = name.charAt(i);
+
+            if (current == ';') {
+                sb.append('\\');
+            }
+
+            sb.append(current);
+        }
+
         return String.join(SEPARATOR,
                 String.valueOf(task.getId()),
                 task.getPriority().name(),
                 dueDate,
                 task.getStatus().name(),
-                task.getTitle());
+                sb.toString());
     }
 }
