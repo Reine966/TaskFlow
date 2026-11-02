@@ -93,18 +93,18 @@ Chaque membre déplace seulement ses propres cartes. Une carte bloquée reste da
 - **Objectif :** ajouter et afficher des tâches, utiliser le menu et quitter proprement.
 - **Récits :** US-01 à US-05.
 - **Principales tâches :** créer le modèle (`Task`, `Priority`, `Status`), `TaskManager` et le menu console, puis ajouter la priorité, l'échéance, l'affichage et la sortie.
-- **Version obtenue :** à compléter à la fin de l'itération.
-- **Vérifications :** à compléter à la fin de l'itération.
-- **Observations et ajustements :** à compléter à la fin de l'itération.
+- **Version obtenue :** le commit `5d9f3d3` permet d'ajouter et d'afficher des tâches. L'option Quitter (US-05) a été fusionnée plus tard, dans le commit `1868d29`.
+- **Vérifications :** essais manuels décrits dans chaque pull request et revues. La revue de la [PR #16](https://github.com/Reine966/TaskFlow/pull/16) a montré que les titres longs étaient coupés, ce qui a été corrigé avant la fusion.
+- **Observations et ajustements :** US-05 n'a pas été terminé à la date prévue, donc l'itération 2 a commencé avant la fin de l'itération 1. Les premières fusions ont aussi créé des conflits dans le menu, d'où la numérotation fixe des options (voir « Ajustements »). *À confirmer à la réunion d'équipe.*
 
 ### Itération 2
 
 - **Objectif :** terminer une tâche, modifier sa priorité et son échéance, sauvegarder et recharger les données, gérer les erreurs de fichier.
 - **Récits :** US-06 à US-15.
-- **Principales tâches :** à compléter au début de l'itération.
-- **Version obtenue :** à compléter à la fin de l'itération.
-- **Vérifications :** à compléter à la fin de l'itération.
-- **Observations et ajustements :** à compléter à la fin de l'itération.
+- **Principales tâches :** ajouter les options du menu, créer `TaskStorage`, charger le fichier au démarrage, valider chaque ligne et signaler les erreurs d'écriture et de lecture.
+- **Version obtenue :** version complète, à partir du commit `c47fc31`. *Numéro du commit final à confirmer avant la remise.*
+- **Vérifications :** les scénarios sont décrits dans [verification.md](verification.md).
+- **Observations et ajustements :** les vérifications ont montré que les identifiants n'étaient pas conservés au rechargement (5 et 9 devenaient 1 et 2). Le défaut a été corrigé avant la fin de l'itération. Plusieurs récits modifiaient le même menu et ont demandé des résolutions de conflit. *À confirmer et compléter à la réunion d'équipe.*
 
 ## Ajustements
 
@@ -115,15 +115,17 @@ Chaque membre déplace seulement ses propres cartes. Une carte bloquée reste da
 | 2026-10-30 | Corriger les automatismes du tableau : une Issue se ferme à l'arrivée dans Terminé, et une pull request liée place la carte dans À vérifier. | Déplacer une carte dans À vérifier fermait l'Issue par erreur. |
 | 2026-10-30 | Chaque membre déplace seulement ses propres cartes. | GitHub ne peut pas limiter ces déplacements, et une carte a été déplacée par un autre membre. |
 | 2026-10-30 | Resserrer le calendrier : itération 1 le 31 octobre à midi, itération 2 le 1er novembre à 18 h, et revue dans les 3 heures. | Il restait moins de 3 jours avant la remise. |
+| 2026-10-30 | Fixer la numérotation du menu : 0 Quitter, 1 Ajouter, 2 Afficher, 3 Terminer, 4 Priorité, 5 Échéance, 6 Sauvegarder. | Plusieurs récits ajoutaient une option au même endroit du menu. |
+| 2026-11-01 | Réaliser US-14 après la fusion de US-12. | US-14 valide le chargement créé par US-12. |
 
 ## Contributions
 
-À compléter avant la remise, avec les liens vers les Issues, les pull requests et les revues de chaque membre.
-
-| Membre | Récits réalisés (Issues et pull requests) | Revues effectuées | Vérifications |
+| Membre | Récits réalisés | Revues effectuées | Vérifications |
 |---|---|---|---|
-| Essi Wolanyo Yoxo | US-01 : [Issue #2](https://github.com/Reine966/TaskFlow/issues/2), [PR #14](https://github.com/Reine966/TaskFlow/pull/14) | À compléter | À compléter |
-| Husunu Kodzovi Cadet Godwin | À compléter | [PR #14](https://github.com/Reine966/TaskFlow/pull/14) | À compléter |
-| Kossi Koffi Isaac | À compléter | À compléter | À compléter |
-| Koumi Mawulom Ida | À compléter | À compléter | À compléter |
-| Xavier Manuel Onana Onana | À compléter | À compléter | À compléter |
+| Essi Wolanyo Yoxo | US-01 ([Issue #2](https://github.com/Reine966/TaskFlow/issues/2), [PR #14](https://github.com/Reine966/TaskFlow/pull/14)), US-11 ([Issue #10](https://github.com/Reine966/TaskFlow/issues/10), [PR #19](https://github.com/Reine966/TaskFlow/pull/19)), US-15 ([Issue #11](https://github.com/Reine966/TaskFlow/issues/11), [PR #23](https://github.com/Reine966/TaskFlow/pull/23)) | [PR #16](https://github.com/Reine966/TaskFlow/pull/16) | À compléter |
+| Husunu Kodzovi Cadet Godwin | US-02 ([Issue #4](https://github.com/Reine966/TaskFlow/issues/4), [PR #15](https://github.com/Reine966/TaskFlow/pull/15)), US-06 ([Issue #8](https://github.com/Reine966/TaskFlow/issues/8), [PR #20](https://github.com/Reine966/TaskFlow/pull/20)), US-07 ([Issue #9](https://github.com/Reine966/TaskFlow/issues/9), [PR #22](https://github.com/Reine966/TaskFlow/pull/22)) | [PR #14](https://github.com/Reine966/TaskFlow/pull/14), [PR #30](https://github.com/Reine966/TaskFlow/pull/30) ; autres à confirmer | À compléter |
+| Kossi Koffi Isaac | US-03 ([Issue #3](https://github.com/Reine966/TaskFlow/issues/3), [PR #18](https://github.com/Reine966/TaskFlow/pull/18)), US-08 ([PR #21](https://github.com/Reine966/TaskFlow/pull/21)), US-09 ([Issue #13](https://github.com/Reine966/TaskFlow/issues/13), [PR #24](https://github.com/Reine966/TaskFlow/pull/24)) | [PR #16](https://github.com/Reine966/TaskFlow/pull/16), [PR #19](https://github.com/Reine966/TaskFlow/pull/19), [PR #23](https://github.com/Reine966/TaskFlow/pull/23) | À compléter |
+| Koumi Mawulom Ida | US-04 ([Issue #5](https://github.com/Reine966/TaskFlow/issues/5), [PR #16](https://github.com/Reine966/TaskFlow/pull/16)), US-10 ([Issue #6](https://github.com/Reine966/TaskFlow/issues/6), [PR #25](https://github.com/Reine966/TaskFlow/pull/25)), US-14 ([Issue #7](https://github.com/Reine966/TaskFlow/issues/7), [PR #32](https://github.com/Reine966/TaskFlow/pull/32)) | À compléter | À compléter |
+| Xavier Manuel Onana Onana | US-05 ([PR #29](https://github.com/Reine966/TaskFlow/pull/29)), US-12 ([PR #30](https://github.com/Reine966/TaskFlow/pull/30), [PR #31](https://github.com/Reine966/TaskFlow/pull/31)), US-13 (lien à compléter) | [PR #17](https://github.com/Reine966/TaskFlow/pull/17), à confirmer | À compléter |
+
+La colonne « Récits réalisés » est à compléter avec le lien de l'Issue lorsqu'il manque.
