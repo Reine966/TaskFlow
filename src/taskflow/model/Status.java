@@ -17,7 +17,7 @@ public enum Status {
         return label;
     }
 
-    public static Status parse(String text) {
+    public static Status fromLabel(String text) {
         for (Status status : values()) {
             if (status.label.equalsIgnoreCase(text) || status.name().equalsIgnoreCase(text)) {
                 return status;

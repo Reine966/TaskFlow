@@ -83,22 +83,22 @@ public class TaskManager {
         try (lines) {
             for (String line : (Iterable<String>) lines::iterator) {
                 lineNumber++;
-                String[] con = line.split("(?<!\\\\);", -1);
-                if (con.length != FIELD_COUNT) {
-                    throw corruptedLine(lineNumber, FIELD_COUNT + " champs attendus, " + con.length + " trouvé(s)");
+                String[] fields = line.split("(?<!\\\\);", -1);
+                if (fields.length != FIELD_COUNT) {
+                    throw corruptedLine(lineNumber, FIELD_COUNT + " champs attendus, " + fields.length + " trouvé(s)");
                 }
 
-                int id = parseId(con[0], lineNumber);
-                Priority priority = Priority.fromLabel(con[1]);
+                int id = parseId(fields[0], lineNumber);
+                Priority priority = Priority.fromLabel(fields[1]);
                 if (priority == null) {
-                    throw corruptedLine(lineNumber, "priorité inconnue « " + con[1] + " »");
+                    throw corruptedLine(lineNumber, "priorité inconnue « " + fields[1] + " »");
                 }
-                LocalDate date = parseDueDate(con[2], lineNumber);
-                Status status = Status.parse(con[3]);
+                LocalDate date = parseDueDate(fields[2], lineNumber);
+                Status status = Status.fromLabel(fields[3]);
                 if (status == null) {
-                    throw corruptedLine(lineNumber, "statut inconnu « " + con[3] + " »");
+                    throw corruptedLine(lineNumber, "statut inconnu « " + fields[3] + " »");
                 }
-                String title = con[4].replace("\\;", ";");
+                String title = fields[4].replace("\\;", ";");
                 if (title.isBlank()) {
                     throw corruptedLine(lineNumber, "titre vide");
                 }
