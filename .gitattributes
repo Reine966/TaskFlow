@@ -1,0 +1,5 @@
+# Scripts : toujours en fins de ligne LF, sinon Git Bash ne peut pas les lancer.
+*.sh text eol=lf
+# Références et données : conservées octet pour octet pour que diff reste fiable.
+verification/references/** -text
+verification/donnees/** -text

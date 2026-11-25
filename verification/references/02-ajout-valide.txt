@@ -1,0 +1,35 @@
+
+=== TaskFlow ===
+0. Quitter
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+Votre choix : Titre (ou « annuler ») : Priorité (Basse, Normale, Élevée) [Normale] (ou « annuler ») : Échéance (AAAA-MM-JJ) [aucune] (ou « annuler ») : Tâche ajoutée avec l'identifiant 1 : Verifier la sauvegarde du serveur (priorité Normale, aucune échéance)
+
+=== TaskFlow ===
+0. Quitter
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+Votre choix : ID   | Titre                             | Priorité | Échéance   | Statut   
+----------------------------------------------------------------------------
+1    | Verifier la sauvegarde du serveur | Normale  | Aucune     | À faire  
+Total : 1 tâche(s).
+
+=== TaskFlow ===
+0. Quitter
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+Votre choix : Il existe 1 tâche(s).
+Voulez-vous sauvegarder avant de quitter ? (O/N) : Au revoir!
+[code de sortie : 0]

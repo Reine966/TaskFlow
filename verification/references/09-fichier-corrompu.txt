@@ -1,0 +1,3 @@
+Fichier de données corrompu (taskflow-data.csv) : ligne 2 : 5 champs attendus, 4 trouvé(s).
+Démarrage interrompu. Le fichier n'a pas été modifié.
+[code de sortie : 1]
