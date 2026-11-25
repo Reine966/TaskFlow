@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Rejoue chaque scénario de verification/scenarios et compare sa sortie à la référence.
+#
+# Usage, depuis Git Bash, à la racine du projet :
+#   verification/rejouer.sh                 compare avec verification/references
+#   verification/rejouer.sh --references    régénère les références (uniquement avec la v1.0.0)
+#
+# Par défaut, le script lance les classes compilées dans out/. Pour lancer un autre
+# programme, par exemple le JAR produit par Maven, définir TASKFLOW_CMD :
+#   TASKFLOW_CMD="java -Dstdout.encoding=UTF-8 -jar target/taskflow.jar" verification/rejouer.sh
+#
+# Chaque scénario s'exécute dans un dossier temporaire vide. Si verification/donnees
+# contient un fichier portant le nom du scénario (NN-nom.csv), il y est copié comme
+# fichier de données. Si un fichier NN-nom.suite.txt existe, le programme est relancé
+# dans le même dossier avec ces saisies, pour vérifier le rechargement.
+
+set -u
+
+cd "$(dirname "$0")"
+DIR="$(pwd)"
+CMD="${TASKFLOW_CMD:-java -Dstdout.encoding=UTF-8 -cp $DIR/../out taskflow.Main}"
+MODE="${1:-}"
+echecs=0
+
+for scenario in scenarios/*.txt; do
+    nom="$(basename "$scenario" .txt)"
+    case "$nom" in *.suite) continue ;; esac
+
+    travail="$(mktemp -d)"
+    if [ -f "donnees/$nom.csv" ]; then
+        cp "donnees/$nom.csv" "$travail/taskflow-data.csv"
+    fi
+
+    (
+        cd "$travail"
+        $CMD < "$DIR/$scenario"
+        echo "[code de sortie : $?]"
+        if [ -f "$DIR/scenarios/$nom.suite.txt" ]; then
+            echo "--- redémarrage ---"
+            $CMD < "$DIR/scenarios/$nom.suite.txt"
+            echo "[code de sortie : $?]"
+        fi
+    ) > "$travail/sortie.txt" 2>&1
+
+    if [ "$MODE" = "--references" ]; then
+        cp "$travail/sortie.txt" "references/$nom.txt"
+        echo "Référence créée : $nom"
+    elif diff "references/$nom.txt" "$travail/sortie.txt" > /dev/null; then
+        echo "OK     $nom"
+    else
+        echo "ÉCHEC  $nom"
+        diff "references/$nom.txt" "$travail/sortie.txt"
+        echecs=$((echecs + 1))
+    fi
+
+    rm -rf "$travail"
+done
+
+if [ "$MODE" = "--references" ]; then
+    exit 0
+fi
+echo "$echecs scénario(s) en échec."
+[ "$echecs" -eq 0 ]
