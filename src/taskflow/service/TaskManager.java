@@ -94,7 +94,7 @@ public class TaskManager {
                     throw corruptedLine(lineNumber, "priorité inconnue « " + fields[1] + " »");
                 }
                 LocalDate date = parseDueDate(fields[2], lineNumber);
-                Status status = Status.parse(fields[3]);
+                Status status = Status.fromLabel(fields[3]);
                 if (status == null) {
                     throw corruptedLine(lineNumber, "statut inconnu « " + fields[3] + " »");
                 }
