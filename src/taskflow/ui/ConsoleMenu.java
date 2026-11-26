@@ -44,26 +44,39 @@ public class ConsoleMenu {
                 return;
             }
             String choice = scanner.nextLine().trim();
-            if (choice.equals("1")) {
-                addTask();
-            } else if (choice.equals("2")) {
-                new TaskListPrinter().print(taskManager.getTasks());
-            } else if (choice.equals("3")) {
-                markTaskDone();
-            } else if (choice.equals("4")) {
-                changeTaskPriority();
-            } else if (choice.equals("5")) {
-                manageDueDate();
-            } else if (choice.equals("6")) {
-                saveTasks();
-            } else if (choice.equals("0")) {
-                if (quit()) {
-                    break;
-                }
-            } else {
-                System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");                   
+            if (!handleChoice(choice)) {
+                return;
             }
         }
+    }
+
+    /**
+     * Exécute l'option du menu correspondant au choix saisi.
+     *
+     * @param choice le choix saisi, sans espaces autour
+     * @return false si l'utilisateur quitte l'application, true sinon
+     */
+    private boolean handleChoice(String choice) {
+        if (choice.equals("1")) {
+            addTask();
+        } else if (choice.equals("2")) {
+            new TaskListPrinter().print(taskManager.getTasks());
+        } else if (choice.equals("3")) {
+            markTaskDone();
+        } else if (choice.equals("4")) {
+            changeTaskPriority();
+        } else if (choice.equals("5")) {
+            manageDueDate();
+        } else if (choice.equals("6")) {
+            saveTasks();
+        } else if (choice.equals("0")) {
+            if (quit()) {
+                return false;
+            }
+        } else {
+            System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");
+        }
+        return true;
     }
 
     /**
