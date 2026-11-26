@@ -57,24 +57,23 @@ public class ConsoleMenu {
      * @return false si l'utilisateur quitte l'application, true sinon
      */
     private boolean handleChoice(String choice) {
-        if (choice.equals("1")) {
-            addTask();
-        } else if (choice.equals("2")) {
-            new TaskListPrinter().print(taskManager.getTasks());
-        } else if (choice.equals("3")) {
-            markTaskDone();
-        } else if (choice.equals("4")) {
-            changeTaskPriority();
-        } else if (choice.equals("5")) {
-            manageDueDate();
-        } else if (choice.equals("6")) {
-            saveTasks();
-        } else if (choice.equals("0")) {
-            if (quit()) {
-                return false;
-            }
-        } else {
+        MenuOption option = MenuOption.fromCode(choice);
+        if (option == null) {
             System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");
+            return true;
+        }
+        switch (option) {
+            case AJOUTER -> addTask();
+            case AFFICHER -> new TaskListPrinter().print(taskManager.getTasks());
+            case TERMINER -> markTaskDone();
+            case MODIFIER_PRIORITE -> changeTaskPriority();
+            case GERER_ECHEANCE -> manageDueDate();
+            case SAUVEGARDER -> saveTasks();
+            case QUITTER -> {
+                if (quit()) {
+                    return false;
+                }
+            }
         }
         return true;
     }
