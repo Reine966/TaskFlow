@@ -6,6 +6,8 @@ import java.nio.charset.Charset;
 import java.time.LocalDate;
 import java.util.Optional;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import taskflow.model.Priority;
 import taskflow.model.Status;
 import taskflow.model.Task;
@@ -17,6 +19,9 @@ import taskflow.storage.TaskStorage;
  * Menu console : lit les choix de l'utilisateur et affiche les résultats.
  */
 public class ConsoleMenu {
+
+    // Le journal ne contient que des identifiants et des saisies refusées, jamais le titre d'une tâche.
+    private static final Logger LOG = LoggerFactory.getLogger(ConsoleMenu.class);
 
     /** Mot que l'utilisateur tape pour abandonner une saisie en cours. */
     private static final String CANCEL_WORD = "annuler";
@@ -68,6 +73,7 @@ public class ConsoleMenu {
     private boolean handleChoice(String choice) {
         MenuOption option = MenuOption.fromCode(choice);
         if (option == null) {
+            LOG.warn("Choix de menu invalide refusé : « {} »", choice);
             System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");
             return true;
         }
@@ -113,6 +119,7 @@ public class ConsoleMenu {
                 } else if (choice.equalsIgnoreCase("N")) {
                     break;
                 } else {
+                    LOG.warn("Réponse invalide refusée à la question de sauvegarde : « {} »", choice);
                     System.out.print("Choix invalide : « " + choice + " ». Répondez O ou N : ");
                 }
             }
@@ -124,8 +131,10 @@ public class ConsoleMenu {
     private void saveTasks() {
         try {
             taskStorage.save(taskManager.getTasks());
+            LOG.info("Sauvegarde réussie : {} tâche(s) dans {}", taskManager.getTasks().size(), taskStorage.getFile());
             System.out.println("Sauvegarde réussie : " + taskManager.getTasks().size() + " tâche(s) enregistrée(s).");
         } catch (IOException e) {
+            LOG.error("Échec de la sauvegarde dans {}", taskStorage.getFile(), e);
             System.out.println("Échec de la sauvegarde : impossible d'écrire dans " + taskStorage.getFile() + ".");
             System.out.println("Vérifiez que le fichier n'est pas en lecture seule ni ouvert dans un autre programme.");
             System.out.println("Vos tâches restent en mémoire : vous pouvez réessayer.");
@@ -144,6 +153,7 @@ public class ConsoleMenu {
                 return;
             }
             if (title.isBlank()) {
+                LOG.warn("Titre vide refusé");
                 System.out.println("Le titre est obligatoire. " + FIX_OR_CANCEL);
                 continue;
             }
@@ -159,10 +169,12 @@ public class ConsoleMenu {
             }
             try {
                 Task task = taskManager.addTask(title, priority, dueDate.orElse(null));
+                LOG.info("Tâche {} ajoutée", task.getId());
                 System.out.println("Tâche ajoutée avec l'identifiant " + task.getId() + " : " + task.getTitle()
                         + " (priorité " + task.getPriority().getLabel() + ", " + formatDueDate(task) + ")");
                 return;
             } catch (IllegalArgumentException e) {
+                LOG.warn("Tâche refusée : {}", e.getMessage());
                 System.out.println(e.getMessage() + " " + FIX_OR_CANCEL);
             }
         }
@@ -191,6 +203,7 @@ public class ConsoleMenu {
             if (priority != null) {
                 return priority;
             }
+            LOG.warn("Priorité invalide refusée : « {} »", input);
             System.out.println("Priorité invalide : « " + input + " ». Choisissez Basse, Normale ou Élevée, ou tapez « " + CANCEL_WORD + " ».");
         }
     }
@@ -213,6 +226,7 @@ public class ConsoleMenu {
             try {
                 return Optional.ofNullable(DueDateParser.parse(input));
             } catch (IllegalArgumentException e) {
+                LOG.warn("Échéance invalide refusée : « {} »", input);
                 System.out.println(e.getMessage() + " " + FIX_OR_CANCEL);
             }
         }
@@ -228,10 +242,12 @@ public class ConsoleMenu {
             return;
         }
         if (task.getStatus() == Status.TERMINEE) {
+            LOG.warn("Tâche {} déjà terminée : aucune modification", task.getId());
             System.out.println("La tâche " + task.getId() + " est déjà terminée.");
             return;
         }
         task.setStatus(Status.TERMINEE);
+        LOG.info("Tâche {} marquée comme terminée", task.getId());
         System.out.println("Tâche " + task.getId() + " marquée comme terminée : " + task.getTitle());
     }
 
@@ -254,6 +270,7 @@ public class ConsoleMenu {
             System.out.println("La priorité reste " + priority.getLabel() + ".");
             return;
         }
+        LOG.info("Priorité de la tâche {} modifiée : {} -> {}", task.getId(), task.getPriority(), priority);
         task.setPriority(priority);
         System.out.println("Priorité de la tâche " + task.getId() + " modifiée : " + priority.getLabel());
     }
@@ -274,6 +291,7 @@ public class ConsoleMenu {
         } else if (choice.equals("2")) {
             removeDueDate();
         } else if (!choice.equalsIgnoreCase(CANCEL_WORD)) {
+            LOG.warn("Choix invalide refusé dans le sous-menu de l'échéance : « {} »", choice);
             System.out.println("Choix invalide : « " + choice + " ». Aucune modification.");
         }
     }
@@ -289,10 +307,12 @@ public class ConsoleMenu {
         }
         LocalDate dueDate = task.getDueDate();
         if (dueDate == null) {
+            LOG.warn("Tâche {} sans échéance : rien à retirer", task.getId());
             System.out.println("La tâche " + task.getId() + " n'a pas d'échéance : rien à retirer.");
             return;
         }
         task.setDueDate(null);
+        LOG.info("Échéance retirée de la tâche {}", task.getId());
         System.out.println("Échéance " + dueDate + " retirée de la tâche " + task.getId() + " : " + task.getTitle());
     }
 
@@ -324,6 +344,8 @@ public class ConsoleMenu {
             try {
                 LocalDate dueDate = DueDateParser.parse(input);
                 task.setDueDate(dueDate);
+                LOG.info("Échéance de la tâche {} : {} -> {}", task.getId(),
+                        currentDueDate == null ? "aucune" : currentDueDate, dueDate);
                 if (currentDueDate == null) {
                     System.out.println("Échéance " + dueDate + " attribuée à la tâche " + task.getId() + " : " + task.getTitle());
                 } else {
@@ -332,6 +354,7 @@ public class ConsoleMenu {
                 }
                 return;
             } catch (IllegalArgumentException e) {
+                LOG.warn("Échéance invalide refusée pour la tâche {} : « {} »", task.getId(), input);
                 System.out.println(e.getMessage() + " " + FIX_OR_CANCEL);
             }
         }
@@ -353,11 +376,13 @@ public class ConsoleMenu {
         try {
             id = Integer.parseInt(input);
         } catch (NumberFormatException e) {
+            LOG.warn("Identifiant non numérique refusé : « {} »", input);
             System.out.println("Identifiant invalide : « " + input + " ». Saisissez un nombre.");
             return null;
         }
         Task task = taskManager.findTask(id);
         if (task == null) {
+            LOG.warn("Identifiant inconnu : {}", id);
             System.out.println("Aucune tâche avec l'identifiant " + id + ".");
         }
         return task;
