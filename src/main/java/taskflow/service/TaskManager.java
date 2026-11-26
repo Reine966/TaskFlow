@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import taskflow.model.Priority;
 import taskflow.model.Status;
 import taskflow.model.Task;
@@ -13,6 +15,8 @@ import taskflow.model.Task;
  * Gère la liste des tâches et l'attribution des identifiants.
  */
 public class TaskManager {
+
+    private static final Logger LOG = LoggerFactory.getLogger(TaskManager.class);
 
     private final List<Task> tasks = new ArrayList<>();
     private int nextId = 1;
@@ -78,5 +82,6 @@ public class TaskManager {
             tasks.add(task);
         }
         nextId = idMax + 1;
+        LOG.info("{} tâche(s) chargée(s), prochain identifiant : {}", loadedTasks.size(), nextId);
     }
 }

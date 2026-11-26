@@ -21,6 +21,15 @@
         <main.class>taskflow.Main</main.class>
     </properties>
 
+    <dependencies>
+        <!-- Journal : implémentation Logback de l'API SLF4J (slf4j-api arrive en dépendance transitive) -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.6.8</version>
+        </dependency>
+    </dependencies>
+
     <build>
         <!-- Versions fixées des plugins utilisés par le cycle de vie, pour un build identique chez tous -->
         <pluginManagement>
