@@ -39,16 +39,7 @@ public class ConsoleMenu {
 
     public void run() {
         while (true) {
-            System.out.println();
-            System.out.println("=== TaskFlow ===");
-            System.out.println("0. Quitter");
-            System.out.println("1. Ajouter une tâche");
-            System.out.println("2. Afficher les tâches");
-            System.out.println("3. Marquer une tâche comme terminée");
-            System.out.println("4. Modifier la priorité d'une tâche");
-            System.out.println("5. Gérer l'échéance d'une tâche");
-            System.out.println("6. Sauvegarder");
-            System.out.print("Votre choix : ");
+            printMenu();
             if (!scanner.hasNextLine()) {
                 return;
             }
@@ -73,6 +64,22 @@ public class ConsoleMenu {
                 System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");                   
             }
         }
+    }
+
+    /**
+     * Affiche le menu principal et l'invite de saisie du choix.
+     */
+    private void printMenu() {
+        System.out.println();
+        System.out.println("=== TaskFlow ===");
+        System.out.println("0. Quitter");
+        System.out.println("1. Ajouter une tâche");
+        System.out.println("2. Afficher les tâches");
+        System.out.println("3. Marquer une tâche comme terminée");
+        System.out.println("4. Modifier la priorité d'une tâche");
+        System.out.println("5. Gérer l'échéance d'une tâche");
+        System.out.println("6. Sauvegarder");
+        System.out.print("Votre choix : ");
     }
 
     private boolean quit() {
