@@ -66,3 +66,49 @@ Le parcours de la section 5 de l'énoncé a été suivi sur la version vérifié
 ### Limites des vérifications
 
 - Les tests de Godwin ont été lancés avec Java 21.0.6 et des saisies redirigées, et non tapées dans un terminal. Le README indique le JDK 22.
+
+---
+
+# Vérifications du mini-projet 2 (version 1.1.0)
+
+## Filet de sécurité et non-régression
+
+Les scénarios rejouables sont décrits dans [refactoring.md](refactoring.md). Après chaque refactoring, ils ont été rejoués avec `verification/rejouer.sh`, et chaque pull request de refactoring indique les scénarios rejoués.
+
+Les références de `verification/references/` ont été produites avec la v1.0.0. Depuis, elles n'ont changé qu'à deux occasions, toutes deux hors refactoring :
+- [PR #62](https://github.com/Reine966/TaskFlow/pull/62) (export Excel) : ajout de la ligne `7. Exporter vers Excel` dans l'affichage du menu, 51 lignes ajoutées et aucune autre différence ;
+- [PR #57](https://github.com/Reine966/TaskFlow/pull/57) et [#58](https://github.com/Reine966/TaskFlow/pull/58) (correction de `quit()`) : nouveau scénario 11, qui reproduit l'anomalie corrigée.
+
+Commande de contrôle : `git diff de43f66 -- verification/references` (`de43f66` est le commit des références de la v1.0.0).
+
+## Scénarios de l'énoncé (section 8)
+
+| # | Scénario | Données et étapes | Résultat attendu | Résultat observé | Conclusion | Exécuté par |
+|---|---|---|---|---|---|---|
+| 1 | Non-régression | `./mvnw clean package`, puis `verification/rejouer.sh` avec le JAR (`TASKFLOW_CMD="java -Dstdout.encoding=UTF-8 -jar target/taskflow-1.1.0.jar"`) | `OK` pour les 11 scénarios, « 0 scénario(s) en échec » | À remplir | À remplir | À remplir |
+| 2 | Données de la version 1.0.0 | Scénario `08-donnees-v1` : fichier `verification/donnees/08-donnees-v1.csv` au format v1.0.0 (identifiants 5 et 9, accents, titre avec `;`) | Les 2 tâches sont rechargées sans perte, et la tâche suivante reçoit l'identifiant 10 | À remplir | À remplir | À remplir |
+| 3 | Construction depuis un clone neuf | Dans un dossier vide : `git clone`, puis `./mvnw clean package`, puis `java -jar target/taskflow-1.1.0.jar` | La construction réussit sans autre étape, et le JAR démarre | À remplir | À remplir | À remplir |
+| 4 | JAR de la release | Télécharger `taskflow-1.1.0.jar` depuis la release v1.1.0, puis `java -jar taskflow-1.1.0.jar` dans un dossier vide | Le menu s'affiche avec seulement Java | À remplir | À remplir | À remplir |
+| 5 | Export nominal | Ajouter des tâches (dont une sans échéance), option 7, puis ouvrir le classeur dans Excel ou LibreOffice | En-tête, puis toutes les tâches avec les bonnes valeurs ; cellule vide sans échéance | À remplir | À remplir | À remplir |
+| 6 | Export d'une liste vide | Démarrer sans fichier de données, option 7 | « Aucune tâche à exporter : aucun fichier n'a été créé. », sans fichier créé | À remplir | À remplir | À remplir |
+| 7 | Échec d'export | Option 7 vers un dossier inexistant, puis pendant que le classeur est ouvert dans Excel | Message d'échec clair, aucun succès annoncé, une ligne ERROR dans `logs/taskflow.log` | À remplir | À remplir | À remplir |
+| 8 | Journal | Démarrer, ajouter une tâche, saisir un choix invalide, sauvegarder, quitter, puis lire `logs/taskflow.log` | Les événements INFO, WARN et ERROR de l'énoncé (5.1), sans titre de tâche ni saisie, et rien de nouveau dans la console | À remplir | À remplir | À remplir |
+| 9 | Message Log4j | Export avec l'option 7 | Aucun message de Log4j dans la console | À remplir | À remplir | À remplir |
+
+## Reproductibilité (énoncé 6.4)
+
+| Vérification | Résultat observé | Conclusion | Exécuté par |
+|---|---|---|---|
+| Clone dans un dossier vide, `./mvnw clean package`, lancement du JAR, scénarios rejoués | À remplir | À remplir | À remplir |
+| JAR téléchargé depuis la release v1.1.0, lancé avec seulement Java | À remplir | À remplir | À remplir |
+
+## Anomalies du mini-projet 2
+
+### Anomalies corrigées
+
+- `quit()` plantait (`NoSuchElementException`) si la saisie se terminait juste après l'option 0, sans réponse à la question de sauvegarde. Elle a été corrigée dans une branche `fix/` ([Issue #56](https://github.com/Reine966/TaskFlow/issues/56), [PR #57](https://github.com/Reine966/TaskFlow/pull/57) et [#58](https://github.com/Reine966/TaskFlow/pull/58)), et le scénario 11 la vérifie.
+- Le journal recopiait les saisies refusées dans les messages WARN, ce qui pouvait y faire entrer des données personnelles. C'est corrigé par [Issue #59](https://github.com/Reine966/TaskFlow/issues/59) et [PR #60](https://github.com/Reine966/TaskFlow/pull/60).
+
+### Anomalies non corrigées
+
+À remplir après l'exécution des scénarios.

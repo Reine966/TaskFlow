@@ -129,3 +129,68 @@ Chaque membre déplace seulement ses propres cartes. Une carte bloquée reste da
 | Xavier Manuel Onana Onana | US-05 ([PR #29](https://github.com/Reine966/TaskFlow/pull/29)), US-12 ([PR #30](https://github.com/Reine966/TaskFlow/pull/30), [PR #31](https://github.com/Reine966/TaskFlow/pull/31)), US-13 (lien à compléter) | [PR #17](https://github.com/Reine966/TaskFlow/pull/17), à confirmer | À compléter |
 
 La colonne « Récits réalisés » est à compléter avec le lien de l'Issue lorsqu'il manque.
+
+---
+
+# Mini-projet 2 : qualité du code et automatisation du build
+
+## Objectif
+
+Livrer la version 1.1.0 : un code assaini sans changement de comportement, une construction Maven identique pour tous, un journal et un export Excel, puis un JAR exécutable publié dans une release GitHub.
+
+## Organisation
+
+Remise le vendredi 27 novembre 2026. Chaque membre a réalisé au moins un refactoring et au moins une tâche des volets B, C ou D. Le travail s'est fait dans cet ordre, pour éviter les conflits :
+
+1. filet de sécurité, puis refactorings en parallèle, sauf R3 (après R2) et R4 (après R1) ;
+2. passage à Maven, pendant lequel personne ne modifiait le code ;
+3. journal, export Excel et JAR en parallèle ;
+4. correction du message Log4j et documentation de la construction ;
+5. documentation, version 1.1.0, étiquette et release.
+
+Le tableau GitHub Projects suit ces éléments, avec les étiquettes `tâche technique`, `récit utilisateur` et `anomalie`.
+
+## Backlog du mini-projet 2
+
+| Élément | Type | Issue | Pull request | Responsable |
+|---|---|---|---|---|
+| Filet de sécurité (scénarios rejouables) | Tâche technique | [#34](https://github.com/Reine966/TaskFlow/issues/34) | [#35](https://github.com/Reine966/TaskFlow/pull/35) | Essi Wolanyo Yoxo |
+| R1 Rename | Refactoring | [#37](https://github.com/Reine966/TaskFlow/issues/37) | [#38](https://github.com/Reine966/TaskFlow/pull/38) | Kossi Koffi Isaac |
+| R2 Extract Method | Refactoring | [#39](https://github.com/Reine966/TaskFlow/issues/39) | [#42](https://github.com/Reine966/TaskFlow/pull/42) | Husunu Kodzovi Cadet Godwin |
+| R3 Énumération du menu | Refactoring | [#40](https://github.com/Reine966/TaskFlow/issues/40) | [#45](https://github.com/Reine966/TaskFlow/pull/45) | Koumi Mawulom Ida |
+| R4 Extract Class (lecture du fichier) | Refactoring | [#36](https://github.com/Reine966/TaskFlow/issues/36) | [#44](https://github.com/Reine966/TaskFlow/pull/44) | Essi Wolanyo Yoxo |
+| R5 Constantes pour les messages | Refactoring | [#41](https://github.com/Reine966/TaskFlow/issues/41) | [#43](https://github.com/Reine966/TaskFlow/pull/43) | Kossi Koffi Isaac |
+| R6 Constantes pour les largeurs | Refactoring | À compléter | [#47](https://github.com/Reine966/TaskFlow/pull/47) | Xavier Manuel Onana Onana |
+| Documentation du refactoring | Tâche technique | [#49](https://github.com/Reine966/TaskFlow/issues/49) | [#50](https://github.com/Reine966/TaskFlow/pull/50) | Essi Wolanyo Yoxo |
+| Volet B : Maven et Maven Wrapper | Tâche technique | [#48](https://github.com/Reine966/TaskFlow/issues/48) | [#51](https://github.com/Reine966/TaskFlow/pull/51) | Husunu Kodzovi Cadet Godwin |
+| Volet D : JAR exécutable | Tâche technique | [#52](https://github.com/Reine966/TaskFlow/issues/52) | [#54](https://github.com/Reine966/TaskFlow/pull/54) | Essi Wolanyo Yoxo |
+| Volet C : journal SLF4J et Logback | Tâche technique | [#53](https://github.com/Reine966/TaskFlow/issues/53) | [#55](https://github.com/Reine966/TaskFlow/pull/55) | Kossi Koffi Isaac |
+| Anomalie : `quit()` en fin de saisie | Anomalie | [#56](https://github.com/Reine966/TaskFlow/issues/56) | [#57](https://github.com/Reine966/TaskFlow/pull/57), [#58](https://github.com/Reine966/TaskFlow/pull/58) | Kossi Koffi Isaac |
+| Anomalie : saisies recopiées dans le journal | Anomalie | [#59](https://github.com/Reine966/TaskFlow/issues/59) | [#60](https://github.com/Reine966/TaskFlow/pull/60) | Kossi Koffi Isaac |
+| Volet C : export Excel, récits US-16 et US-17 | Récits utilisateurs | [#61](https://github.com/Reine966/TaskFlow/issues/61), deuxième Issue à compléter | [#62](https://github.com/Reine966/TaskFlow/pull/62) | Koumi Mawulom Ida |
+| Volet C : message Log4j et `docs/build.md` | Tâche technique | À compléter | À compléter | Xavier Manuel Onana Onana |
+| Documentation de la version 1.1.0 | Tâche technique | [#65](https://github.com/Reine966/TaskFlow/issues/65) | À compléter | Essi Wolanyo Yoxo |
+| Version 1.1.0, étiquette et release | Tâche technique | À compléter | À compléter | Essi Wolanyo Yoxo |
+
+R7 (code dupliqué entre `Priority.fromLabel` et `Status.fromLabel`) a été diagnostiquée mais pas traitée, faute de temps. Voir [refactoring.md](refactoring.md).
+
+## Contributions au mini-projet 2
+
+| Membre | Refactoring | Volets B, C ou D | Autres |
+|---|---|---|---|
+| Essi Wolanyo Yoxo | R4 | D : JAR exécutable, version et release | Filet de sécurité, coordination, documentation |
+| Husunu Kodzovi Cadet Godwin | R2 | B : Maven et Maven Wrapper | |
+| Kossi Koffi Isaac | R1, R5 | C : journal | Correction de deux anomalies |
+| Koumi Mawulom Ida | R3 | C : export Excel | |
+| Xavier Manuel Onana Onana | R6 | C : message Log4j et `docs/build.md` | |
+
+Tous les membres ont validé le diagnostic sur le groupe de l'équipe avant les refactorings. *À confirmer par l'équipe.*
+
+## Ajustements du mini-projet 2
+
+| Date | Décision | Raison |
+|---|---|---|
+| 2026-11-25 | Donner R6 à un membre disponible plus tard, et transférer R5 à un autre membre | Le refactoring de ce membre devait toucher un fichier que personne d'autre ne modifiait |
+| 2026-11-25 | Aucune modification du code pendant le passage à Maven | Le déplacement des fichiers aurait créé des conflits dans toutes les branches ouvertes |
+| 2026-11-25 | Utiliser les dernières versions stables, en écartant `log4j-to-slf4j` 3.0.0-beta2 et `slf4j-api` 2.1.0-alpha1 | L'énoncé (5.4) refuse les préversions |
+| 2026-11-26 | Mettre à jour les références dans la PR de l'export, en montrant que seule la ligne de l'option 7 change | Une nouvelle option modifie l'affichage du menu : ce n'est pas un refactoring |
