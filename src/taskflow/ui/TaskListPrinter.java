@@ -16,6 +16,17 @@ public class TaskListPrinter {
     private static final String EMPTY_MESSAGE = "Aucune tâche pour le moment.";
     private static final String NO_DUE_DATE = "Aucune";
 
+    // Largeurs des colonnes à largeur fixe (la colonne Titre est dynamique)
+    private static final int ID_WIDTH = 4;
+    private static final int PRIORITY_WIDTH = 8;
+    private static final int DUE_DATE_WIDTH = 10;
+    private static final int STATUS_WIDTH = 9;
+
+    // Largeur du séparateur " | " entre deux colonnes
+    private static final String COLUMN_SEPARATOR = " | ";
+
+    private static final int COLUMN_COUNT = 5;
+
     public void print(List<Task> tasks) {
         if (tasks.isEmpty()) {
             System.out.println(EMPTY_MESSAGE);
@@ -23,7 +34,7 @@ public class TaskListPrinter {
         }
 
         int titleWidth = titleWidth(tasks);
-        String rowFormat = "%-4s | %-" + titleWidth + "s | %-8s | %-10s | %-9s%n";
+        String rowFormat = rowFormat(titleWidth);
 
         System.out.printf(rowFormat, "ID", TITLE_HEADER, "Priorité", "Échéance", "Statut");
         System.out.println(separatorLine(titleWidth));
@@ -48,7 +59,17 @@ public class TaskListPrinter {
         return width;
     }
 
+    private String rowFormat(int titleWidth) {
+        return "%-" + ID_WIDTH + "s"
+                + COLUMN_SEPARATOR + "%-" + titleWidth + "s"
+                + COLUMN_SEPARATOR + "%-" + PRIORITY_WIDTH + "s"
+                + COLUMN_SEPARATOR + "%-" + DUE_DATE_WIDTH + "s"
+                + COLUMN_SEPARATOR + "%-" + STATUS_WIDTH + "s%n";
+    }
+
     private String separatorLine(int titleWidth) {
-        return "-".repeat(4 + 3 + titleWidth + 3 + 8 + 3 + 10 + 3 + 9);
+        int totalWidth = ID_WIDTH + titleWidth + PRIORITY_WIDTH + DUE_DATE_WIDTH + STATUS_WIDTH
+                + COLUMN_SEPARATOR.length() * (COLUMN_COUNT - 1);
+        return "-".repeat(totalWidth);
     }
 }
