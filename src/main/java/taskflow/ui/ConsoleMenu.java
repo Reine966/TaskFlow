@@ -112,6 +112,12 @@ public class ConsoleMenu {
             System.out.print("Voulez-vous sauvegarder avant de quitter ? (O/N) : ");
 
             while (true) {
+                if (!scanner.hasNextLine()) {
+                    // Fin de la saisie sans réponse : on quitte sans sauvegarder, comme avec « N ».
+                    System.out.println();
+                    LOG.warn("Fin de saisie à la question de sauvegarde : arrêt sans sauvegarde");
+                    break;
+                }
                 String choice = scanner.nextLine().trim();
                 if (choice.equalsIgnoreCase("O")) {
                     saveTasks();
