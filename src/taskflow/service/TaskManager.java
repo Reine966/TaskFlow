@@ -1,17 +1,13 @@
 package taskflow.service;
 
-import java.io.UncheckedIOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Stream;
 
 import taskflow.model.Priority;
 import taskflow.model.Status;
 import taskflow.model.Task;
-import taskflow.storage.CorruptedDataException;
-import taskflow.storage.TaskLineParser;
 
 /**
  * Gère la liste des tâches et l'attribution des identifiants.
@@ -81,31 +77,6 @@ public class TaskManager {
             idMax = Math.max(idMax, task.getId());
             tasks.add(task);
         }
-        nextId = idMax + 1;
-    }
-
-    /**
-     * Charge les tâches à partir des lignes du fichier de données.
-     *
-     * @throws CorruptedDataException si une ligne est mal formée ou si la lecture échoue
-     */
-    public void loadStorageLines(Stream<String> lines) {
-        int idMax = nextId - 1;
-        int lineNumber = 0;
-        try (lines) {
-            for (String line : (Iterable<String>) lines::iterator) {
-                lineNumber++;
-                Task task = TaskLineParser.parse(line, lineNumber);
-                if (findTask(task.getId()) != null) {
-                    throw new CorruptedDataException("ligne " + lineNumber + " : identifiant en double « " + task.getId() + " ».");
-                }
-                idMax = Math.max(idMax, task.getId());
-                tasks.add(task);
-            }
-        } catch (UncheckedIOException e) {
-            throw new CorruptedDataException("lecture impossible ou encodage invalide après la ligne " + lineNumber + ".", e);
-        }
-
         nextId = idMax + 1;
     }
 }
