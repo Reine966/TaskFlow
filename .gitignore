@@ -10,3 +10,6 @@ taskflow-data.csv.tmp
 .vscode/
 .idea/
 *.iml
+# Build Maven et journal
+target/
+logs/
