@@ -3,11 +3,15 @@ package taskflow.ui;
 import java.io.Console;
 import java.io.IOException;
 import java.nio.charset.Charset;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import taskflow.export.ExcelExporter;
 import taskflow.model.Priority;
 import taskflow.model.Status;
 import taskflow.model.Task;
@@ -31,6 +35,8 @@ public class ConsoleMenu {
     private static final String FIX_OR_CANCEL = "Corrigez la saisie ou tapez « " + CANCEL_WORD + " ».";
     /** Confirmation affichée quand l'utilisateur abandonne l'ajout d'une tâche. */
     private static final String ADD_CANCELLED = "Ajout annulé.";
+    /** Extension ajoutée au nom du fichier d'export s'il ne la contient pas déjà. */
+    private static final String XLSX_EXTENSION = ".xlsx";
 
     private final TaskManager taskManager;
     private final TaskStorage taskStorage;
@@ -84,6 +90,7 @@ public class ConsoleMenu {
             case MODIFIER_PRIORITE -> changeTaskPriority();
             case GERER_ECHEANCE -> manageDueDate();
             case SAUVEGARDER -> saveTasks();
+            case EXPORTER -> exportTasks();
             case QUITTER -> {
                 if (quit()) {
                     return false;
@@ -144,6 +151,45 @@ public class ConsoleMenu {
             System.out.println("Échec de la sauvegarde : impossible d'écrire dans " + taskStorage.getFile() + ".");
             System.out.println("Vérifiez que le fichier n'est pas en lecture seule ni ouvert dans un autre programme.");
             System.out.println("Vos tâches restent en mémoire : vous pouvez réessayer.");
+        }
+    }
+
+    /**
+     * Exporte les tâches dans un classeur Excel dont l'utilisateur choisit le nom.
+     * Une liste vide ne crée aucun fichier ; un échec n'annonce jamais un export réussi.
+     */
+    private void exportTasks() {
+        List<Task> tasks = taskManager.getTasks();
+        if (tasks.isEmpty()) {
+            LOG.info("Export non réalisé : aucune tâche à exporter");
+            System.out.println("Aucune tâche à exporter : aucun fichier n'a été créé.");
+            return;
+        }
+        System.out.print("Nom du fichier Excel (Entrée pour « " + ExcelExporter.DEFAULT_FILE_NAME + " ») "
+                + CANCEL_HINT + " : ");
+        if (!scanner.hasNextLine()) {
+            return;
+        }
+        String input = scanner.nextLine().trim();
+        if (input.equalsIgnoreCase(CANCEL_WORD)) {
+            System.out.println("Export annulé.");
+            return;
+        }
+        String fileName = input.isEmpty() ? ExcelExporter.DEFAULT_FILE_NAME : input;
+        if (!fileName.toLowerCase().endsWith(XLSX_EXTENSION)) {
+            fileName += XLSX_EXTENSION;
+        }
+        try {
+            Path file = Path.of(fileName);
+            new ExcelExporter().export(tasks, file);
+            LOG.info("Export réussi : {} tâche(s) dans {}", tasks.size(), file);
+            System.out.println("Export réussi : " + tasks.size() + " tâche(s) exportée(s) dans "
+                    + file.toAbsolutePath() + ".");
+        } catch (IOException | InvalidPathException e) {
+            LOG.error("Échec de l'export dans {}", fileName, e);
+            System.out.println("Échec de l'export : impossible d'écrire le fichier « " + fileName + " ».");
+            System.out.println("Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel.");
+            System.out.println("Aucun fichier n'a été exporté. Vos tâches restent en mémoire : vous pouvez réessayer.");
         }
     }
 

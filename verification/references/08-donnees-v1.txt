@@ -7,6 +7,7 @@
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 Votre choix : ID   | Titre                             | Priorité | Échéance   | Statut   
 ----------------------------------------------------------------------------
 5    | Vérifier la sauvegarde du serveur | Élevée   | 2026-12-15 | Terminée 
@@ -21,6 +22,7 @@ Total : 2 tâche(s).
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 Votre choix : Titre (ou « annuler ») : Priorité (Basse, Normale, Élevée) [Normale] (ou « annuler ») : Échéance (AAAA-MM-JJ) [aucune] (ou « annuler ») : Tâche ajoutée avec l'identifiant 10 : Nouvelle tache (priorité Normale, aucune échéance)
 
 === TaskFlow ===
@@ -31,6 +33,7 @@ Votre choix : Titre (ou « annuler ») : Priorité (Basse, Normale, Élevée) [N
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 Votre choix : ID   | Titre                             | Priorité | Échéance   | Statut   
 ----------------------------------------------------------------------------
 5    | Vérifier la sauvegarde du serveur | Élevée   | 2026-12-15 | Terminée 
@@ -46,6 +49,7 @@ Total : 3 tâche(s).
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 Votre choix : Il existe 3 tâche(s).
 Voulez-vous sauvegarder avant de quitter ? (O/N) : Au revoir!
 [code de sortie : 0]
