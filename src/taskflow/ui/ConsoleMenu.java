@@ -18,6 +18,9 @@ import taskflow.storage.TaskStorage;
  */
 public class ConsoleMenu {
 
+    /** Mot que l'utilisateur tape pour abandonner une saisie en cours. */
+    private static final String CANCEL_WORD = "annuler";
+
     private final TaskManager taskManager;
     private final TaskStorage taskStorage;
     private final Scanner scanner;
@@ -115,7 +118,7 @@ public class ConsoleMenu {
                 return;
             }
             String title = scanner.nextLine();
-            if (title.trim().equalsIgnoreCase("annuler")) {
+            if (title.trim().equalsIgnoreCase(CANCEL_WORD)) {
                 System.out.println("Ajout annulé.");
                 return;
             }
@@ -160,7 +163,7 @@ public class ConsoleMenu {
             if (input.isEmpty()) {
                 return defaultPriority;
             }
-            if (input.equalsIgnoreCase("annuler")) {
+            if (input.equalsIgnoreCase(CANCEL_WORD)) {
                 return null;
             }
             Priority priority = Priority.fromLabel(input);
@@ -183,7 +186,7 @@ public class ConsoleMenu {
                 return null;
             }
             String input = scanner.nextLine().trim();
-            if (input.equalsIgnoreCase("annuler")) {
+            if (input.equalsIgnoreCase(CANCEL_WORD)) {
                 return null;
             }
             try {
@@ -249,7 +252,7 @@ public class ConsoleMenu {
             assignDueDate();
         } else if (choice.equals("2")) {
             removeDueDate();
-        } else if (!choice.equalsIgnoreCase("annuler")) {
+        } else if (!choice.equalsIgnoreCase(CANCEL_WORD)) {
             System.out.println("Choix invalide : « " + choice + " ». Aucune modification.");
         }
     }
@@ -292,7 +295,7 @@ public class ConsoleMenu {
                 return;
             }
             String input = scanner.nextLine().trim();
-            if (input.isEmpty() || input.equalsIgnoreCase("annuler")) {
+            if (input.isEmpty() || input.equalsIgnoreCase(CANCEL_WORD)) {
                 System.out.println("Aucune modification : la tâche " + task.getId()
                         + (currentDueDate == null ? " reste sans échéance." : " garde l'échéance " + currentDueDate + "."));
                 return;
