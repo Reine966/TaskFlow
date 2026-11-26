@@ -18,8 +18,6 @@ import taskflow.storage.TaskLineParser;
  */
 public class TaskManager {
 
-    private static final int FIELD_COUNT = 5;
-
     private final List<Task> tasks = new ArrayList<>();
     private int nextId = 1;
 
@@ -84,34 +82,12 @@ public class TaskManager {
         try (lines) {
             for (String line : (Iterable<String>) lines::iterator) {
                 lineNumber++;
-                String[] fields = line.split("(?<!\\\\);", -1);
-                if (fields.length != FIELD_COUNT) {
-                    throw TaskLineParser.corruptedLine(lineNumber, FIELD_COUNT + " champs attendus, " + fields.length + " trouvé(s)");
+                Task task = TaskLineParser.parse(line, lineNumber);
+                if (findTask(task.getId()) != null) {
+                    throw new CorruptedDataException("ligne " + lineNumber + " : identifiant en double « " + task.getId() + " ».");
                 }
-
-                int id = TaskLineParser.parseId(fields[0], lineNumber);
-                Priority priority = Priority.fromLabel(fields[1]);
-                if (priority == null) {
-                    throw TaskLineParser.corruptedLine(lineNumber, "priorité inconnue « " + fields[1] + " »");
-                }
-                LocalDate date = TaskLineParser.parseDueDate(fields[2], lineNumber);
-                Status status = Status.fromLabel(fields[3]);
-                if (status == null) {
-                    throw TaskLineParser.corruptedLine(lineNumber, "statut inconnu « " + fields[3] + " »");
-                }
-                String title = fields[4].replace("\\;", ";");
-                if (title.isBlank()) {
-                    throw TaskLineParser.corruptedLine(lineNumber, "titre vide");
-                }
-                if (findTask(id) != null) {
-                    throw TaskLineParser.corruptedLine(lineNumber, "identifiant en double « " + id + " »");
-                }
-
-                idMax = Math.max(idMax, id);
-
-                nextId = id;
-                Task task = addTask(title, priority, date);
-                task.setStatus(status);
+                idMax = Math.max(idMax, task.getId());
+                tasks.add(task);
             }
         } catch (UncheckedIOException e) {
             throw new CorruptedDataException("lecture impossible ou encodage invalide après la ligne " + lineNumber + ".", e);
