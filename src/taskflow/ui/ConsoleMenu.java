@@ -39,40 +39,60 @@ public class ConsoleMenu {
 
     public void run() {
         while (true) {
-            System.out.println();
-            System.out.println("=== TaskFlow ===");
-            System.out.println("0. Quitter");
-            System.out.println("1. Ajouter une tâche");
-            System.out.println("2. Afficher les tâches");
-            System.out.println("3. Marquer une tâche comme terminée");
-            System.out.println("4. Modifier la priorité d'une tâche");
-            System.out.println("5. Gérer l'échéance d'une tâche");
-            System.out.println("6. Sauvegarder");
-            System.out.print("Votre choix : ");
+            printMenu();
             if (!scanner.hasNextLine()) {
                 return;
             }
             String choice = scanner.nextLine().trim();
-            if (choice.equals("1")) {
-                addTask();
-            } else if (choice.equals("2")) {
-                new TaskListPrinter().print(taskManager.getTasks());
-            } else if (choice.equals("3")) {
-                markTaskDone();
-            } else if (choice.equals("4")) {
-                changeTaskPriority();
-            } else if (choice.equals("5")) {
-                manageDueDate();
-            } else if (choice.equals("6")) {
-                saveTasks();
-            } else if (choice.equals("0")) {
-                if (quit()) {
-                    break;
-                }
-            } else {
-                System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");                   
+            if (!handleChoice(choice)) {
+                return;
             }
         }
+    }
+
+    /**
+     * Exécute l'option du menu correspondant au choix saisi.
+     *
+     * @param choice le choix saisi, sans espaces autour
+     * @return false si l'utilisateur quitte l'application, true sinon
+     */
+    private boolean handleChoice(String choice) {
+        if (choice.equals("1")) {
+            addTask();
+        } else if (choice.equals("2")) {
+            new TaskListPrinter().print(taskManager.getTasks());
+        } else if (choice.equals("3")) {
+            markTaskDone();
+        } else if (choice.equals("4")) {
+            changeTaskPriority();
+        } else if (choice.equals("5")) {
+            manageDueDate();
+        } else if (choice.equals("6")) {
+            saveTasks();
+        } else if (choice.equals("0")) {
+            if (quit()) {
+                return false;
+            }
+        } else {
+            System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");
+        }
+        return true;
+    }
+
+    /**
+     * Affiche le menu principal et l'invite de saisie du choix.
+     */
+    private void printMenu() {
+        System.out.println();
+        System.out.println("=== TaskFlow ===");
+        System.out.println("0. Quitter");
+        System.out.println("1. Ajouter une tâche");
+        System.out.println("2. Afficher les tâches");
+        System.out.println("3. Marquer une tâche comme terminée");
+        System.out.println("4. Modifier la priorité d'une tâche");
+        System.out.println("5. Gérer l'échéance d'une tâche");
+        System.out.println("6. Sauvegarder");
+        System.out.print("Votre choix : ");
     }
 
     private boolean quit() {
