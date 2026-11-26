@@ -3,3 +3,6 @@
 # Références et données : conservées octet pour octet pour que diff reste fiable.
 verification/references/** -text
 verification/donnees/** -text
+# Maven Wrapper : mvnw en LF pour Linux et macOS, mvnw.cmd en CRLF pour Windows.
+mvnw text eol=lf
+*.cmd text eol=crlf
