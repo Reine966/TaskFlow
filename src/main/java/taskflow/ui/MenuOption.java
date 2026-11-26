@@ -10,7 +10,8 @@ public enum MenuOption {
     TERMINER("3", "Marquer une tâche comme terminée"),
     MODIFIER_PRIORITE("4", "Modifier la priorité d'une tâche"),
     GERER_ECHEANCE("5", "Gérer l'échéance d'une tâche"),
-    SAUVEGARDER("6", "Sauvegarder");
+    SAUVEGARDER("6", "Sauvegarder"),
+    EXPORTER("7", "Exporter vers Excel");
 
     private final String code;
     private final String label;

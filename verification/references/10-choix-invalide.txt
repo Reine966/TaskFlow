@@ -7,6 +7,7 @@
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 Votre choix : Choix invalide : « x ». Choisissez une option du menu.
 
 === TaskFlow ===
@@ -17,6 +18,7 @@ Votre choix : Choix invalide : « x ». Choisissez une option du menu.
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 Votre choix : Choix invalide : « 9 ». Choisissez une option du menu.
 
 === TaskFlow ===
@@ -27,6 +29,7 @@ Votre choix : Choix invalide : « 9 ». Choisissez une option du menu.
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 Votre choix : Choix invalide : «  ». Choisissez une option du menu.
 
 === TaskFlow ===
@@ -37,5 +40,6 @@ Votre choix : Choix invalide : «  ». Choisissez une option du menu.
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 Votre choix : Au revoir!
 [code de sortie : 0]
