@@ -18,6 +18,7 @@ L'organisation du travail est décrite dans [docs/organisation.md](docs/organisa
 - Modifier la priorité d'une tâche.
 - Attribuer, modifier ou retirer l'échéance d'une tâche.
 - Sauvegarder les tâches dans un fichier local et les recharger automatiquement au démarrage.
+- Exporter les tâches dans un classeur Excel (.xlsx), avec l'option 7.
 - Quitter proprement, avec la possibilité de sauvegarder avant de partir.
 
 ## Prérequis
@@ -55,6 +56,7 @@ Chaque scénario de `verification/scenarios/` est comparé à sa référence de 
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 Votre choix : 1
 Titre (ou « annuler ») : Vérifier la sauvegarde du serveur
 Priorité (Basse, Normale, Élevée) [Normale] (ou « annuler ») : Élevée
@@ -88,6 +90,15 @@ identifiant;priorité;échéance;statut;titre
 - **Rechargement :** il se fait automatiquement au démarrage. Les identifiants sont conservés, et une nouvelle tâche reçoit le plus grand identifiant chargé plus 1.
 - **Fichier absent :** l'application démarre avec une liste vide.
 - **Fichier illisible ou mal formé :** l'application affiche un message, s'arrête et ne modifie pas le fichier.
+
+## Export Excel
+L'option « 7. Exporter vers Excel » écrit les tâches dans un classeur Excel (.xlsx), avec la bibliothèque Apache POI.
+- **Nom du fichier :** l'application le demande. Entrée seule utilise le nom par défaut `taskflow-export.xlsx`. Si le nom saisi ne se termine pas par `.xlsx`, l'extension est ajoutée. Taper `annuler` revient au menu sans rien exporter.
+- **Emplacement :** comme le fichier de données, le classeur est créé dans le dossier de lancement, sauf si le nom saisi contient un chemin. Un fichier existant du même nom est remplacé.
+- **Contenu :** une feuille « Tâches », avec une ligne d'en-tête (ID, Titre, Priorité, Échéance, Statut), puis une ligne par tâche, avec les mêmes libellés que l'option 2. L'échéance est une date Excel au format AAAA-MM-JJ ; la cellule est vide si la tâche n'a pas d'échéance.
+- **Liste vide :** aucun fichier n'est créé, et le message « Aucune tâche à exporter : aucun fichier n'a été créé. » s'affiche.
+- **Échec :** si le classeur ne peut pas être écrit (dossier inexistant, fichier ouvert dans Excel…), un message d'échec s'affiche et aucun export réussi n'est annoncé. L'écriture passe par un fichier temporaire : un fichier existant reste intact. L'échec est journalisé, et les tâches restent en mémoire.
+- L'export ne modifie pas le fichier de données `taskflow-data.csv`.
 
 ## Limites et anomalies connues
 - Il n'est pas possible de supprimer une tâche ni de modifier son titre.
