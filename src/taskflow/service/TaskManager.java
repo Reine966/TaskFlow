@@ -72,6 +72,19 @@ public class TaskManager {
     }
 
     /**
+     * Ajoute les tâches lues dans le fichier. La prochaine tâche créée reçoit
+     * le plus grand identifiant chargé plus 1.
+     */
+    public void loadTasks(List<Task> loadedTasks) {
+        int idMax = nextId - 1;
+        for (Task task : loadedTasks) {
+            idMax = Math.max(idMax, task.getId());
+            tasks.add(task);
+        }
+        nextId = idMax + 1;
+    }
+
+    /**
      * Charge les tâches à partir des lignes du fichier de données.
      *
      * @throws CorruptedDataException si une ligne est mal formée ou si la lecture échoue

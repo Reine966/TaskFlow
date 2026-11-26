@@ -1,12 +1,15 @@
 package taskflow.storage;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import taskflow.model.Task;
 import java.util.stream.Stream;
 
@@ -40,6 +43,31 @@ public class TaskStorage {
         }
 
         return Stream.empty();
+    }
+
+    /**
+     * Lit toutes les tâches du fichier de données.
+     *
+     * @return les tâches lues, ou une liste vide si le fichier est absent
+     * @throws CorruptedDataException si le fichier est illisible ou mal formé
+     */
+    public List<Task> load() {
+        List<Task> tasks = new ArrayList<>();
+        Set<Integer> ids = new HashSet<>();
+        int lineNumber = 0;
+        try (Stream<String> lines = getLines()) {
+            for (String line : (Iterable<String>) lines::iterator) {
+                lineNumber++;
+                Task task = TaskLineParser.parse(line, lineNumber);
+                if (!ids.add(task.getId())) {
+                    throw new CorruptedDataException("ligne " + lineNumber + " : identifiant en double « " + task.getId() + " ».");
+                }
+                tasks.add(task);
+            }
+        } catch (UncheckedIOException e) {
+            throw new CorruptedDataException("lecture impossible ou encodage invalide après la ligne " + lineNumber + ".", e);
+        }
+        return tasks;
     }
 
     /**
