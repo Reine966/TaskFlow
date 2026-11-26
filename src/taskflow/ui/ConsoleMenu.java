@@ -18,6 +18,15 @@ import taskflow.storage.TaskStorage;
  */
 public class ConsoleMenu {
 
+    /** Mot que l'utilisateur tape pour abandonner une saisie en cours. */
+    private static final String CANCEL_WORD = "annuler";
+    /** Rappel affiché dans les invites de saisie. */
+    private static final String CANCEL_HINT = "(ou « " + CANCEL_WORD + " »)";
+    /** Consigne affichée après une saisie refusée. */
+    private static final String FIX_OR_CANCEL = "Corrigez la saisie ou tapez « " + CANCEL_WORD + " ».";
+    /** Confirmation affichée quand l'utilisateur abandonne l'ajout d'une tâche. */
+    private static final String ADD_CANCELLED = "Ajout annulé.";
+
     private final TaskManager taskManager;
     private final TaskStorage taskStorage;
     private final Scanner scanner;
@@ -130,27 +139,27 @@ public class ConsoleMenu {
 
     private void addTask() {
         while (true) {
-            System.out.print("Titre (ou « annuler ») : ");
+            System.out.print("Titre " + CANCEL_HINT + " : ");
             if (!scanner.hasNextLine()) {
                 return;
             }
             String title = scanner.nextLine();
-            if (title.trim().equalsIgnoreCase("annuler")) {
-                System.out.println("Ajout annulé.");
+            if (title.trim().equalsIgnoreCase(CANCEL_WORD)) {
+                System.out.println(ADD_CANCELLED);
                 return;
             }
             if (title.isBlank()) {
-                System.out.println("Le titre est obligatoire. Corrigez la saisie ou tapez « annuler ».");
+                System.out.println("Le titre est obligatoire. " + FIX_OR_CANCEL);
                 continue;
             }
             Priority priority = readPriority(Priority.NORMALE);
             if (priority == null) {
-                System.out.println("Ajout annulé.");
+                System.out.println(ADD_CANCELLED);
                 return;
             }
             Optional<LocalDate> dueDate = readDueDate();
             if (dueDate == null) {
-                System.out.println("Ajout annulé.");
+                System.out.println(ADD_CANCELLED);
                 return;
             }
             try {
@@ -159,7 +168,7 @@ public class ConsoleMenu {
                         + " (priorité " + task.getPriority().getLabel() + ", " + formatDueDate(task) + ")");
                 return;
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");
+                System.out.println(e.getMessage() + " " + FIX_OR_CANCEL);
             }
         }
     }
@@ -172,7 +181,7 @@ public class ConsoleMenu {
      */
     private Priority readPriority(Priority defaultPriority) {
         while (true) {
-            System.out.print("Priorité (Basse, Normale, Élevée) [" + defaultPriority.getLabel() + "] (ou « annuler ») : ");
+            System.out.print("Priorité (Basse, Normale, Élevée) [" + defaultPriority.getLabel() + "] " + CANCEL_HINT + " : ");
             if (!scanner.hasNextLine()) {
                 return null;
             }
@@ -180,14 +189,14 @@ public class ConsoleMenu {
             if (input.isEmpty()) {
                 return defaultPriority;
             }
-            if (input.equalsIgnoreCase("annuler")) {
+            if (input.equalsIgnoreCase(CANCEL_WORD)) {
                 return null;
             }
             Priority priority = Priority.fromLabel(input);
             if (priority != null) {
                 return priority;
             }
-            System.out.println("Priorité invalide : « " + input + " ». Choisissez Basse, Normale ou Élevée, ou tapez « annuler ».");
+            System.out.println("Priorité invalide : « " + input + " ». Choisissez Basse, Normale ou Élevée, ou tapez « " + CANCEL_WORD + " ».");
         }
     }
 
@@ -198,18 +207,18 @@ public class ConsoleMenu {
      */
     private Optional<LocalDate> readDueDate() {
         while (true) {
-            System.out.print("Échéance (AAAA-MM-JJ) [aucune] (ou « annuler ») : ");
+            System.out.print("Échéance (AAAA-MM-JJ) [aucune] " + CANCEL_HINT + " : ");
             if (!scanner.hasNextLine()) {
                 return null;
             }
             String input = scanner.nextLine().trim();
-            if (input.equalsIgnoreCase("annuler")) {
+            if (input.equalsIgnoreCase(CANCEL_WORD)) {
                 return null;
             }
             try {
                 return Optional.ofNullable(DueDateParser.parse(input));
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");
+                System.out.println(e.getMessage() + " " + FIX_OR_CANCEL);
             }
         }
     }
@@ -260,7 +269,7 @@ public class ConsoleMenu {
     private void manageDueDate() {
         System.out.println("1. Attribuer ou modifier l'échéance");
         System.out.println("2. Retirer l'échéance");
-        System.out.print("Votre choix (ou « annuler ») : ");
+        System.out.print("Votre choix " + CANCEL_HINT + " : ");
         if (!scanner.hasNextLine()) {
             return;
         }
@@ -269,7 +278,7 @@ public class ConsoleMenu {
             assignDueDate();
         } else if (choice.equals("2")) {
             removeDueDate();
-        } else if (!choice.equalsIgnoreCase("annuler")) {
+        } else if (!choice.equalsIgnoreCase(CANCEL_WORD)) {
             System.out.println("Choix invalide : « " + choice + " ». Aucune modification.");
         }
     }
@@ -307,12 +316,12 @@ public class ConsoleMenu {
         }
         while (true) {
             System.out.print((currentDueDate == null ? "Échéance à attribuer" : "Nouvelle échéance")
-                    + " (AAAA-MM-JJ) (ou « annuler ») : ");
+                    + " (AAAA-MM-JJ) " + CANCEL_HINT + " : ");
             if (!scanner.hasNextLine()) {
                 return;
             }
             String input = scanner.nextLine().trim();
-            if (input.isEmpty() || input.equalsIgnoreCase("annuler")) {
+            if (input.isEmpty() || input.equalsIgnoreCase(CANCEL_WORD)) {
                 System.out.println("Aucune modification : la tâche " + task.getId()
                         + (currentDueDate == null ? " reste sans échéance." : " garde l'échéance " + currentDueDate + "."));
                 return;
@@ -328,7 +337,7 @@ public class ConsoleMenu {
                 }
                 return;
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage() + " Corrigez la saisie ou tapez « annuler ».");
+                System.out.println(e.getMessage() + " " + FIX_OR_CANCEL);
             }
         }
     }
