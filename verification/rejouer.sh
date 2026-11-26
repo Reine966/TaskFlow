@@ -5,9 +5,10 @@
 #   verification/rejouer.sh                 compare avec verification/references
 #   verification/rejouer.sh --references    régénère les références (uniquement avec la v1.0.0)
 #
-# Par défaut, le script lance les classes compilées dans out/. Pour lancer un autre
-# programme, par exemple le JAR produit par Maven, définir TASKFLOW_CMD :
-#   TASKFLOW_CMD="java -Dstdout.encoding=UTF-8 -jar target/taskflow.jar" verification/rejouer.sh
+# Par défaut, le script lance les classes compilées par Maven dans target/classes :
+# construire d'abord le projet avec ./mvnw clean package. Pour lancer un autre
+# programme, par exemple le JAR, définir TASKFLOW_CMD (chemin sans espaces) :
+#   TASKFLOW_CMD="java -Dstdout.encoding=UTF-8 -jar target/taskflow-1.1.0-SNAPSHOT.jar" verification/rejouer.sh
 #
 # Chaque scénario s'exécute dans un dossier temporaire vide. Si verification/donnees
 # contient un fichier portant le nom du scénario (NN-nom.csv), il y est copié comme
@@ -18,7 +19,12 @@ set -u
 
 cd "$(dirname "$0")"
 DIR="$(pwd)"
-CMD="${TASKFLOW_CMD:-java -Dstdout.encoding=UTF-8 -cp $DIR/../out taskflow.Main}"
+# La commande est gardée dans un tableau pour que le chemin du projet puisse contenir des espaces.
+if [ -n "${TASKFLOW_CMD:-}" ]; then
+    read -r -a CMD <<< "$TASKFLOW_CMD"
+else
+    CMD=(java -Dstdout.encoding=UTF-8 -cp "$DIR/../target/classes" taskflow.Main)
+fi
 MODE="${1:-}"
 echecs=0
 
@@ -33,11 +39,11 @@ for scenario in scenarios/*.txt; do
 
     (
         cd "$travail"
-        $CMD < "$DIR/$scenario"
+        "${CMD[@]}" < "$DIR/$scenario"
         echo "[code de sortie : $?]"
         if [ -f "$DIR/scenarios/$nom.suite.txt" ]; then
             echo "--- redémarrage ---"
-            $CMD < "$DIR/scenarios/$nom.suite.txt"
+            "${CMD[@]}" < "$DIR/scenarios/$nom.suite.txt"
             echo "[code de sortie : $?]"
         fi
     ) > "$travail/sortie.txt" 2>&1

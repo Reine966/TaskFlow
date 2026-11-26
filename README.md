@@ -22,13 +22,28 @@ L'organisation du travail est décrite dans [docs/organisation.md](docs/organisa
 
 ## Prérequis
 - JDK 22 (testé avec 22.0.2)
+- Maven n'a pas besoin d'être installé : le Maven Wrapper (`mvnw`, `mvnw.cmd`) télécharge automatiquement la bonne version (Maven 3.10.2) au premier lancement. Une connexion Internet est nécessaire la première fois.
 
-## Compiler et exécuter
-Depuis la racine du projet :
+## Construire et exécuter
+Depuis la racine du projet, construire avec :
 ```
-javac -encoding UTF-8 -d out -sourcepath src src/taskflow/Main.java
-java -cp out taskflow.Main
+./mvnw clean package
 ```
+Sous Windows (cmd ou PowerShell), utiliser `mvnw.cmd clean package`.
+
+Le JAR est produit dans `target/`. Pour lancer l'application :
+```
+java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+```
+
+Les sources suivent la structure standard de Maven : `src/main/java/taskflow/`.
+
+## Rejouer les scénarios de vérification
+Après la construction, depuis Git Bash, à la racine du projet :
+```
+verification/rejouer.sh
+```
+Chaque scénario de `verification/scenarios/` est comparé à sa référence de la version 1.0.0, dans `verification/references/`.
 
 ## Exemple d'utilisation
 ```
@@ -54,7 +69,9 @@ ID   | Titre                             | Priorité | Échéance   | Statut
 ```
 
 ## Fichier de données
-La commande « 6. Sauvegarder » du menu écrit les tâches dans `taskflow-data.csv`, dans le dossier depuis lequel l'application est lancée.
+La commande « 6. Sauvegarder » du menu écrit les tâches dans `taskflow-data.csv`, dans le dossier depuis lequel l'application est lancée (le dossier courant), et non dans le dossier du JAR. Avec la commande `java -jar target/taskflow-1.1.0-SNAPSHOT.jar` lancée depuis la racine du projet, le fichier est donc à la racine du projet, comme avec la version 1.0.0.
+
+Les fichiers sauvegardés par la version 1.0.0 gardent le même format et sont rechargés sans perte (scénario `08-donnees-v1`).
 
 Le fichier est en texte UTF-8, avec une tâche par ligne et des champs séparés par `;` :
 ```
