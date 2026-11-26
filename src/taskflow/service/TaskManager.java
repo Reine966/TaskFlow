@@ -11,6 +11,7 @@ import taskflow.model.Priority;
 import taskflow.model.Status;
 import taskflow.model.Task;
 import taskflow.storage.CorruptedDataException;
+import taskflow.storage.TaskLineParser;
 
 /**
  * Gère la liste des tâches et l'attribution des identifiants.
@@ -85,25 +86,25 @@ public class TaskManager {
                 lineNumber++;
                 String[] fields = line.split("(?<!\\\\);", -1);
                 if (fields.length != FIELD_COUNT) {
-                    throw corruptedLine(lineNumber, FIELD_COUNT + " champs attendus, " + fields.length + " trouvé(s)");
+                    throw TaskLineParser.corruptedLine(lineNumber, FIELD_COUNT + " champs attendus, " + fields.length + " trouvé(s)");
                 }
 
-                int id = parseId(fields[0], lineNumber);
+                int id = TaskLineParser.parseId(fields[0], lineNumber);
                 Priority priority = Priority.fromLabel(fields[1]);
                 if (priority == null) {
-                    throw corruptedLine(lineNumber, "priorité inconnue « " + fields[1] + " »");
+                    throw TaskLineParser.corruptedLine(lineNumber, "priorité inconnue « " + fields[1] + " »");
                 }
-                LocalDate date = parseDueDate(fields[2], lineNumber);
+                LocalDate date = TaskLineParser.parseDueDate(fields[2], lineNumber);
                 Status status = Status.fromLabel(fields[3]);
                 if (status == null) {
-                    throw corruptedLine(lineNumber, "statut inconnu « " + fields[3] + " »");
+                    throw TaskLineParser.corruptedLine(lineNumber, "statut inconnu « " + fields[3] + " »");
                 }
                 String title = fields[4].replace("\\;", ";");
                 if (title.isBlank()) {
-                    throw corruptedLine(lineNumber, "titre vide");
+                    throw TaskLineParser.corruptedLine(lineNumber, "titre vide");
                 }
                 if (findTask(id) != null) {
-                    throw corruptedLine(lineNumber, "identifiant en double « " + id + " »");
+                    throw TaskLineParser.corruptedLine(lineNumber, "identifiant en double « " + id + " »");
                 }
 
                 idMax = Math.max(idMax, id);
@@ -117,30 +118,5 @@ public class TaskManager {
         }
 
         nextId = idMax + 1;
-    }
-
-    private static int parseId(String text, int lineNumber) {
-        int id;
-        try {
-            id = Integer.parseInt(text);
-        } catch (NumberFormatException e) {
-            throw corruptedLine(lineNumber, "identifiant non numérique « " + text + " »");
-        }
-        if (id <= 0) {
-            throw corruptedLine(lineNumber, "identifiant non positif « " + text + " »");
-        }
-        return id;
-    }
-
-    private static LocalDate parseDueDate(String text, int lineNumber) {
-        try {
-            return DueDateParser.parse(text);
-        } catch (IllegalArgumentException e) {
-            throw corruptedLine(lineNumber, "échéance invalide « " + text + " »");
-        }
-    }
-
-    private static CorruptedDataException corruptedLine(int lineNumber, String reason) {
-        return new CorruptedDataException("ligne " + lineNumber + " : " + reason + ".");
     }
 }
