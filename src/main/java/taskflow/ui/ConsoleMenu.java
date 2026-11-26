@@ -20,7 +20,7 @@ import taskflow.storage.TaskStorage;
  */
 public class ConsoleMenu {
 
-    // Le journal ne contient que des identifiants et des saisies refusées, jamais le titre d'une tâche.
+    // Le journal ne contient que des identifiants de tâches, jamais un titre ni une saisie de l'utilisateur.
     private static final Logger LOG = LoggerFactory.getLogger(ConsoleMenu.class);
 
     /** Mot que l'utilisateur tape pour abandonner une saisie en cours. */
@@ -73,7 +73,7 @@ public class ConsoleMenu {
     private boolean handleChoice(String choice) {
         MenuOption option = MenuOption.fromCode(choice);
         if (option == null) {
-            LOG.warn("Choix de menu invalide refusé : « {} »", choice);
+            LOG.warn("Choix de menu invalide refusé");
             System.out.println("Choix invalide : « " + choice + " ». Choisissez une option du menu.");
             return true;
         }
@@ -125,7 +125,7 @@ public class ConsoleMenu {
                 } else if (choice.equalsIgnoreCase("N")) {
                     break;
                 } else {
-                    LOG.warn("Réponse invalide refusée à la question de sauvegarde : « {} »", choice);
+                    LOG.warn("Réponse invalide refusée à la question de sauvegarde");
                     System.out.print("Choix invalide : « " + choice + " ». Répondez O ou N : ");
                 }
             }
@@ -209,7 +209,7 @@ public class ConsoleMenu {
             if (priority != null) {
                 return priority;
             }
-            LOG.warn("Priorité invalide refusée : « {} »", input);
+            LOG.warn("Priorité invalide refusée");
             System.out.println("Priorité invalide : « " + input + " ». Choisissez Basse, Normale ou Élevée, ou tapez « " + CANCEL_WORD + " ».");
         }
     }
@@ -232,7 +232,7 @@ public class ConsoleMenu {
             try {
                 return Optional.ofNullable(DueDateParser.parse(input));
             } catch (IllegalArgumentException e) {
-                LOG.warn("Échéance invalide refusée : « {} »", input);
+                LOG.warn("Échéance invalide refusée");
                 System.out.println(e.getMessage() + " " + FIX_OR_CANCEL);
             }
         }
@@ -297,7 +297,7 @@ public class ConsoleMenu {
         } else if (choice.equals("2")) {
             removeDueDate();
         } else if (!choice.equalsIgnoreCase(CANCEL_WORD)) {
-            LOG.warn("Choix invalide refusé dans le sous-menu de l'échéance : « {} »", choice);
+            LOG.warn("Choix invalide refusé dans le sous-menu de l'échéance");
             System.out.println("Choix invalide : « " + choice + " ». Aucune modification.");
         }
     }
@@ -360,7 +360,7 @@ public class ConsoleMenu {
                 }
                 return;
             } catch (IllegalArgumentException e) {
-                LOG.warn("Échéance invalide refusée pour la tâche {} : « {} »", task.getId(), input);
+                LOG.warn("Échéance invalide refusée pour la tâche {}", task.getId());
                 System.out.println(e.getMessage() + " " + FIX_OR_CANCEL);
             }
         }
@@ -382,7 +382,7 @@ public class ConsoleMenu {
         try {
             id = Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            LOG.warn("Identifiant non numérique refusé : « {} »", input);
+            LOG.warn("Identifiant non numérique refusé");
             System.out.println("Identifiant invalide : « " + input + " ». Saisissez un nombre.");
             return null;
         }
