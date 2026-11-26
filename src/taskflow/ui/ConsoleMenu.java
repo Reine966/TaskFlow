@@ -85,13 +85,9 @@ public class ConsoleMenu {
     private void printMenu() {
         System.out.println();
         System.out.println("=== TaskFlow ===");
-        System.out.println("0. Quitter");
-        System.out.println("1. Ajouter une tâche");
-        System.out.println("2. Afficher les tâches");
-        System.out.println("3. Marquer une tâche comme terminée");
-        System.out.println("4. Modifier la priorité d'une tâche");
-        System.out.println("5. Gérer l'échéance d'une tâche");
-        System.out.println("6. Sauvegarder");
+        for (MenuOption option : MenuOption.values()) {
+            System.out.println(option.getCode() + ". " + option.getLabel());
+        }
         System.out.print("Votre choix : ");
     }
 
