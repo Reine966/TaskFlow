@@ -24,6 +24,8 @@ public class ConsoleMenu {
     private static final String CANCEL_HINT = "(ou « " + CANCEL_WORD + " »)";
     /** Consigne affichée après une saisie refusée. */
     private static final String FIX_OR_CANCEL = "Corrigez la saisie ou tapez « " + CANCEL_WORD + " ».";
+    /** Confirmation affichée quand l'utilisateur abandonne l'ajout d'une tâche. */
+    private static final String ADD_CANCELLED = "Ajout annulé.";
 
     private final TaskManager taskManager;
     private final TaskStorage taskStorage;
@@ -123,7 +125,7 @@ public class ConsoleMenu {
             }
             String title = scanner.nextLine();
             if (title.trim().equalsIgnoreCase(CANCEL_WORD)) {
-                System.out.println("Ajout annulé.");
+                System.out.println(ADD_CANCELLED);
                 return;
             }
             if (title.isBlank()) {
@@ -132,12 +134,12 @@ public class ConsoleMenu {
             }
             Priority priority = readPriority(Priority.NORMALE);
             if (priority == null) {
-                System.out.println("Ajout annulé.");
+                System.out.println(ADD_CANCELLED);
                 return;
             }
             Optional<LocalDate> dueDate = readDueDate();
             if (dueDate == null) {
-                System.out.println("Ajout annulé.");
+                System.out.println(ADD_CANCELLED);
                 return;
             }
             try {
