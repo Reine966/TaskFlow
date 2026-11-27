@@ -5,10 +5,11 @@
 #   verification/rejouer.sh                 compare avec verification/references
 #   verification/rejouer.sh --references    régénère les références (uniquement avec la v1.0.0)
 #
-# Par défaut, le script lance les classes compilées par Maven dans target/classes :
-# construire d'abord le projet avec ./mvnw clean package. Pour lancer un autre
-# programme, par exemple le JAR, définir TASKFLOW_CMD (chemin sans espaces) :
-#   TASKFLOW_CMD="java -Dstdout.encoding=UTF-8 -jar target/taskflow-1.1.0-SNAPSHOT.jar" verification/rejouer.sh
+# Par défaut, le script lance le JAR exécutable produit par Maven dans target/
+# (taskflow-*.jar, sans original-taskflow-*.jar), qui contient aussi les dépendances
+# (SLF4J, Logback, POI) : construire d'abord le projet avec ./mvnw clean package.
+# Pour lancer un autre programme, définir TASKFLOW_CMD (chemin absolu, sans espaces) :
+#   TASKFLOW_CMD="java -Dstdout.encoding=UTF-8 -jar /c/autre/taskflow.jar" verification/rejouer.sh
 #
 # Chaque scénario s'exécute dans un dossier temporaire vide. Si verification/donnees
 # contient un fichier portant le nom du scénario (NN-nom.csv), il y est copié comme
@@ -23,7 +24,20 @@ DIR="$(pwd)"
 if [ -n "${TASKFLOW_CMD:-}" ]; then
     read -r -a CMD <<< "$TASKFLOW_CMD"
 else
-    CMD=(java -Dstdout.encoding=UTF-8 -cp "$DIR/../target/classes" taskflow.Main)
+    # Le motif ne dépend pas de la version, pour fonctionner aussi en 1.1.0. Il ne
+    # correspond pas à original-taskflow-*.jar, le JAR sans dépendances laissé par shade.
+    JAR=""
+    for candidat in "$DIR"/../target/taskflow-*.jar; do
+        if [ -f "$candidat" ]; then
+            JAR="$candidat"
+            break
+        fi
+    done
+    if [ -z "$JAR" ]; then
+        echo "Aucun JAR dans target/ : construire d'abord avec ./mvnw clean package"
+        exit 1
+    fi
+    CMD=(java -Dstdout.encoding=UTF-8 -jar "$JAR")
 fi
 MODE="${1:-}"
 echecs=0
