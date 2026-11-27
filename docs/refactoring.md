@@ -41,7 +41,7 @@ javac -encoding UTF-8 -d out -sourcepath src src/taskflow/Main.java
 | R3 | [#40](https://github.com/Reine966/TaskFlow/issues/40) | [#45](https://github.com/Reine966/TaskFlow/pull/45) | Koumi Mawulom Ida | 3 |
 | R4 | [#36](https://github.com/Reine966/TaskFlow/issues/36) | [#44](https://github.com/Reine966/TaskFlow/pull/44) | Essi Wolanyo Yoxo | 4 |
 | R5 | [#41](https://github.com/Reine966/TaskFlow/issues/41) | [#43](https://github.com/Reine966/TaskFlow/pull/43) | Kossi Koffi Isaac | 3 |
-| R6 | À compléter | [#47](https://github.com/Reine966/TaskFlow/pull/47) | Xavier Manuel Onana Onana | 1 |
+| R6 | [#46](https://github.com/Reine966/TaskFlow/issues/46) | [#47](https://github.com/Reine966/TaskFlow/pull/47) | Xavier Manuel Onana Onana | 1 |
 
 ### R2 – Extract Method dans `ConsoleMenu.run`
 

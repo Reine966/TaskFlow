@@ -1,6 +1,8 @@
 # TaskFlow
 
-Application Java en console pour gérer une liste de tâches (INF1763 - Mini-projet 1).
+Application Java en console pour gérer une liste de tâches (INF1763 - Mini-projets 1 et 2).
+
+**Version actuelle : 1.1.0.** Télécharger le JAR exécutable depuis la [release v1.1.0](https://github.com/Reine966/TaskFlow/releases/tag/v1.1.0).
 
 ## Équipe
 - Essi Wolanyo Yoxo ([Reine966](https://github.com/Reine966)), coordination
@@ -20,6 +22,13 @@ L'organisation du travail est décrite dans [docs/organisation.md](docs/organisa
 - Sauvegarder les tâches dans un fichier local et les recharger automatiquement au démarrage.
 - Exporter les tâches dans un classeur Excel (.xlsx), avec l'option 7.
 - Quitter proprement, avec la possibilité de sauvegarder avant de partir.
+- Tenir un journal de ce que fait l'application dans `logs/taskflow.log`.
+
+## Installer sans les sources
+Il suffit de Java 22 ou plus récent :
+1. Télécharger `taskflow-1.1.0.jar` depuis la [release v1.1.0](https://github.com/Reine966/TaskFlow/releases/tag/v1.1.0).
+2. Le placer dans le dossier où l'on veut garder ses tâches.
+3. Depuis ce dossier, lancer `java -jar taskflow-1.1.0.jar`.
 
 ## Prérequis
 - JDK 22 (testé avec 22.0.2)
@@ -32,10 +41,11 @@ Depuis la racine du projet, construire avec :
 ```
 Sous Windows (cmd ou PowerShell), utiliser `mvnw.cmd clean package`.
 
-Le JAR est produit dans `target/`. Pour lancer l'application :
+Le JAR est produit dans `target/`. Il contient toutes les bibliothèques (Logback, Apache POI), grâce à `maven-shade-plugin`. Pour lancer l'application :
 ```
-java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+java -jar target/taskflow-1.1.0.jar
 ```
+Pendant le développement, la version du `pom.xml` est `1.1.0-SNAPSHOT`, et le JAR s'appelle alors `taskflow-1.1.0-SNAPSHOT.jar`. La construction et les dépendances sont expliquées dans [docs/build.md](docs/build.md).
 
 Les sources suivent la structure standard de Maven : `src/main/java/taskflow/`.
 
@@ -44,7 +54,7 @@ Après la construction, depuis Git Bash, à la racine du projet :
 ```
 verification/rejouer.sh
 ```
-Chaque scénario de `verification/scenarios/` est comparé à sa référence de la version 1.0.0, dans `verification/references/`.
+Chaque scénario de `verification/scenarios/` est comparé à sa référence dans `verification/references/`. Les références ont été produites avec la version 1.0.0. Elles n'ont changé que par l'ajout de la ligne `7. Exporter vers Excel` au menu et par le scénario 11 (voir [docs/verification.md](docs/verification.md)). Le refactoring est décrit dans [docs/refactoring.md](docs/refactoring.md).
 
 ## Exemple d'utilisation
 ```
@@ -71,7 +81,7 @@ ID   | Titre                             | Priorité | Échéance   | Statut
 ```
 
 ## Fichier de données
-La commande « 6. Sauvegarder » du menu écrit les tâches dans `taskflow-data.csv`, dans le dossier depuis lequel l'application est lancée (le dossier courant), et non dans le dossier du JAR. Avec la commande `java -jar target/taskflow-1.1.0-SNAPSHOT.jar` lancée depuis la racine du projet, le fichier est donc à la racine du projet, comme avec la version 1.0.0.
+La commande « 6. Sauvegarder » du menu écrit les tâches dans `taskflow-data.csv`, dans le dossier depuis lequel l'application est lancée (le dossier courant), et non dans le dossier du JAR. Avec la commande `java -jar target/taskflow-1.1.0.jar` lancée depuis la racine du projet, le fichier est donc à la racine du projet, comme avec la version 1.0.0.
 
 Les fichiers sauvegardés par la version 1.0.0 gardent le même format et sont rechargés sans perte (scénario `08-donnees-v1`).
 
@@ -100,8 +110,23 @@ L'option « 7. Exporter vers Excel » écrit les tâches dans un classeur Excel 
 - **Échec :** si le classeur ne peut pas être écrit (dossier inexistant, fichier ouvert dans Excel…), un message d'échec s'affiche et aucun export réussi n'est annoncé. L'écriture passe par un fichier temporaire : un fichier existant reste intact. L'échec est journalisé, et les tâches restent en mémoire.
 - L'export ne modifie pas le fichier de données `taskflow-data.csv`.
 
+## Journal
+L'application tient un journal avec SLF4J et Logback, pour comprendre après coup ce qui s'est passé.
+- **Emplacement :** `logs/taskflow.log`, dans le dossier de lancement. Le dossier `logs/` est créé au besoin, et le journal est complété à chaque lancement.
+- **Format :** une ligne par événement, avec la date, le niveau, la classe et le message, par exemple `2026-11-25 23:18:44.540 INFO  taskflow.ui.ConsoleMenu - Sauvegarde réussie : 2 tâche(s) dans taskflow-data.csv`.
+- **Événements :**
+  - INFO : démarrage et arrêt, tâches chargées, actions sur les tâches, sauvegarde et export réussis ;
+  - WARN : saisie refusée, identifiant inconnu, tâche déjà terminée ;
+  - ERROR : fichier de données illisible ou mal formé, échec d'une sauvegarde ou d'un export, avec l'exception.
+- **Confidentialité :** le journal contient les identifiants des tâches, jamais leur titre ni les saisies de l'utilisateur.
+- Le journal n'affiche rien dans la console : les messages destinés à l'utilisateur sont inchangés.
+- La configuration se trouve dans `src/main/resources/logback.xml`.
+
 ## Limites et anomalies connues
 - Il n'est pas possible de supprimer une tâche ni de modifier son titre.
 - Le fichier de données dépend du dossier de lancement : lancer l'application depuis un autre dossier donne une autre liste.
 - Une ligne vide au milieu du fichier de données est traitée comme une erreur, et le démarrage s'arrête.
+- Le fichier de données, le journal et les exports dépendent tous du dossier de lancement, et non du dossier du JAR.
+- Le JAR pèse environ 21 Mo, parce qu'il contient Apache POI et ses dépendances.
+- Le journal n'est pas limité en taille : il grossit à chaque lancement.
 - Les anomalies constatées lors des vérifications sont listées dans [docs/verification.md](docs/verification.md).
