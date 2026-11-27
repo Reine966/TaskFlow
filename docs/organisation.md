@@ -169,8 +169,8 @@ Le tableau GitHub Projects suit ces éléments, avec les étiquettes `tâche tec
 | Anomalie : saisies recopiées dans le journal | Anomalie | [#59](https://github.com/Reine966/TaskFlow/issues/59) | [#60](https://github.com/Reine966/TaskFlow/pull/60) | Kossi Koffi Isaac |
 | Volet C : export Excel, récits US-16 et US-17 | Récits utilisateurs | [#61](https://github.com/Reine966/TaskFlow/issues/61), [#63](https://github.com/Reine966/TaskFlow/issues/63) | [#62](https://github.com/Reine966/TaskFlow/pull/62) | Koumi Mawulom Ida |
 | Volet C : message Log4j et `docs/build.md` | Tâche technique | [#64](https://github.com/Reine966/TaskFlow/issues/64) | [#66](https://github.com/Reine966/TaskFlow/pull/66) | Xavier Manuel Onana Onana |
-| Documentation de la version 1.1.0 | Tâche technique | [#65](https://github.com/Reine966/TaskFlow/issues/65) | À compléter | Essi Wolanyo Yoxo |
-| Version 1.1.0, étiquette et release | Tâche technique | À compléter | À compléter | Essi Wolanyo Yoxo |
+| Documentation de la version 1.1.0 | Tâche technique | [#65](https://github.com/Reine966/TaskFlow/issues/65) | Branche `docs/livraison-1.1.0` | Essi Wolanyo Yoxo |
+| Version 1.1.0, étiquette et release | Tâche technique | [#69](https://github.com/Reine966/TaskFlow/issues/69) | Commit de version, étiquette `v1.1.0` et [release v1.1.0](https://github.com/Reine966/TaskFlow/releases/tag/v1.1.0) | Essi Wolanyo Yoxo |
 
 R7 (code dupliqué entre `Priority.fromLabel` et `Status.fromLabel`) a été diagnostiquée mais pas traitée, faute de temps. Voir [refactoring.md](refactoring.md).
 
