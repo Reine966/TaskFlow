@@ -167,7 +167,7 @@ Le tableau GitHub Projects suit ces éléments, avec les étiquettes `tâche tec
 | Volet C : journal SLF4J et Logback | Tâche technique | [#53](https://github.com/Reine966/TaskFlow/issues/53) | [#55](https://github.com/Reine966/TaskFlow/pull/55) | Kossi Koffi Isaac |
 | Anomalie : `quit()` en fin de saisie | Anomalie | [#56](https://github.com/Reine966/TaskFlow/issues/56) | [#57](https://github.com/Reine966/TaskFlow/pull/57), [#58](https://github.com/Reine966/TaskFlow/pull/58) | Kossi Koffi Isaac |
 | Anomalie : saisies recopiées dans le journal | Anomalie | [#59](https://github.com/Reine966/TaskFlow/issues/59) | [#60](https://github.com/Reine966/TaskFlow/pull/60) | Kossi Koffi Isaac |
-| Volet C : export Excel, récits US-16 et US-17 | Récits utilisateurs | [#61](https://github.com/Reine966/TaskFlow/issues/61), deuxième Issue à compléter | [#62](https://github.com/Reine966/TaskFlow/pull/62) | Koumi Mawulom Ida |
+| Volet C : export Excel, récits US-16 et US-17 | Récits utilisateurs | [#61](https://github.com/Reine966/TaskFlow/issues/61), [#63](https://github.com/Reine966/TaskFlow/issues/63) | [#62](https://github.com/Reine966/TaskFlow/pull/62) | Koumi Mawulom Ida |
 | Volet C : message Log4j et `docs/build.md` | Tâche technique | [#64](https://github.com/Reine966/TaskFlow/issues/64) | [#66](https://github.com/Reine966/TaskFlow/pull/66) | Xavier Manuel Onana Onana |
 | Documentation de la version 1.1.0 | Tâche technique | [#65](https://github.com/Reine966/TaskFlow/issues/65) | À compléter | Essi Wolanyo Yoxo |
 | Version 1.1.0, étiquette et release | Tâche technique | À compléter | À compléter | Essi Wolanyo Yoxo |
