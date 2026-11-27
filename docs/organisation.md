@@ -160,7 +160,7 @@ Le tableau GitHub Projects suit ces éléments, avec les étiquettes `tâche tec
 | R3 Énumération du menu | Refactoring | [#40](https://github.com/Reine966/TaskFlow/issues/40) | [#45](https://github.com/Reine966/TaskFlow/pull/45) | Koumi Mawulom Ida |
 | R4 Extract Class (lecture du fichier) | Refactoring | [#36](https://github.com/Reine966/TaskFlow/issues/36) | [#44](https://github.com/Reine966/TaskFlow/pull/44) | Essi Wolanyo Yoxo |
 | R5 Constantes pour les messages | Refactoring | [#41](https://github.com/Reine966/TaskFlow/issues/41) | [#43](https://github.com/Reine966/TaskFlow/pull/43) | Kossi Koffi Isaac |
-| R6 Constantes pour les largeurs | Refactoring | À compléter | [#47](https://github.com/Reine966/TaskFlow/pull/47) | Xavier Manuel Onana Onana |
+| R6 Constantes pour les largeurs | Refactoring | [#46](https://github.com/Reine966/TaskFlow/issues/46) | [#47](https://github.com/Reine966/TaskFlow/pull/47) | Xavier Manuel Onana Onana |
 | Documentation du refactoring | Tâche technique | [#49](https://github.com/Reine966/TaskFlow/issues/49) | [#50](https://github.com/Reine966/TaskFlow/pull/50) | Essi Wolanyo Yoxo |
 | Volet B : Maven et Maven Wrapper | Tâche technique | [#48](https://github.com/Reine966/TaskFlow/issues/48) | [#51](https://github.com/Reine966/TaskFlow/pull/51) | Husunu Kodzovi Cadet Godwin |
 | Volet D : JAR exécutable | Tâche technique | [#52](https://github.com/Reine966/TaskFlow/issues/52) | [#54](https://github.com/Reine966/TaskFlow/pull/54) | Essi Wolanyo Yoxo |
@@ -168,7 +168,7 @@ Le tableau GitHub Projects suit ces éléments, avec les étiquettes `tâche tec
 | Anomalie : `quit()` en fin de saisie | Anomalie | [#56](https://github.com/Reine966/TaskFlow/issues/56) | [#57](https://github.com/Reine966/TaskFlow/pull/57), [#58](https://github.com/Reine966/TaskFlow/pull/58) | Kossi Koffi Isaac |
 | Anomalie : saisies recopiées dans le journal | Anomalie | [#59](https://github.com/Reine966/TaskFlow/issues/59) | [#60](https://github.com/Reine966/TaskFlow/pull/60) | Kossi Koffi Isaac |
 | Volet C : export Excel, récits US-16 et US-17 | Récits utilisateurs | [#61](https://github.com/Reine966/TaskFlow/issues/61), deuxième Issue à compléter | [#62](https://github.com/Reine966/TaskFlow/pull/62) | Koumi Mawulom Ida |
-| Volet C : message Log4j et `docs/build.md` | Tâche technique | À compléter | À compléter | Xavier Manuel Onana Onana |
+| Volet C : message Log4j et `docs/build.md` | Tâche technique | [#64](https://github.com/Reine966/TaskFlow/issues/64) | [#66](https://github.com/Reine966/TaskFlow/pull/66) | Xavier Manuel Onana Onana |
 | Documentation de la version 1.1.0 | Tâche technique | [#65](https://github.com/Reine966/TaskFlow/issues/65) | À compléter | Essi Wolanyo Yoxo |
 | Version 1.1.0, étiquette et release | Tâche technique | À compléter | À compléter | Essi Wolanyo Yoxo |
 

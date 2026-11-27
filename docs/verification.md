@@ -85,15 +85,15 @@ Commande de contrôle : `git diff de43f66 -- verification/references` (`de43f66`
 
 | # | Scénario | Données et étapes | Résultat attendu | Résultat observé | Conclusion | Exécuté par |
 |---|---|---|---|---|---|---|
-| 1 | Non-régression | `./mvnw clean package`, puis `verification/rejouer.sh` avec le JAR (`TASKFLOW_CMD="java -Dstdout.encoding=UTF-8 -jar target/taskflow-1.1.0.jar"`) | `OK` pour les 11 scénarios, « 0 scénario(s) en échec » | À remplir | À remplir | À remplir |
-| 2 | Données de la version 1.0.0 | Scénario `08-donnees-v1` : fichier `verification/donnees/08-donnees-v1.csv` au format v1.0.0 (identifiants 5 et 9, accents, titre avec `;`) | Les 2 tâches sont rechargées sans perte, et la tâche suivante reçoit l'identifiant 10 | À remplir | À remplir | À remplir |
+| 1 | Non-régression | `./mvnw clean package`, puis `verification/rejouer.sh`, qui lance par défaut le JAR exécutable de `target/` depuis la [PR #68](https://github.com/Reine966/TaskFlow/pull/68) | `OK` pour les 11 scénarios, « 0 scénario(s) en échec » | À remplir | À remplir | À remplir |
+| 2 | Données de la version 1.0.0 | Scénario `08-donnees-v1` : fichier `verification/donnees/08-donnees-v1.csv` au format v1.0.0 (identifiants 5 et 9, accents, titre avec `;`) | Les 2 tâches sont rechargées sans perte, et la tâche suivante reçoit l'identifiant 10 | Sur `main` (`7982f64`), après `./mvnw clean package` : sortie identique à la référence (`OK 08-donnees-v1`), et la tâche ajoutée reçoit l'identifiant 10. Rejoué sur `95c3da8` (après la PR #68) : 11 scénarios OK | Réussi | Husunu Kodzovi Cadet Godwin |
 | 3 | Construction depuis un clone neuf | Dans un dossier vide : `git clone`, puis `./mvnw clean package`, puis `java -jar target/taskflow-1.1.0.jar` | La construction réussit sans autre étape, et le JAR démarre | À remplir | À remplir | À remplir |
 | 4 | JAR de la release | Télécharger `taskflow-1.1.0.jar` depuis la release v1.1.0, puis `java -jar taskflow-1.1.0.jar` dans un dossier vide | Le menu s'affiche avec seulement Java | À remplir | À remplir | À remplir |
 | 5 | Export nominal | Ajouter des tâches (dont une sans échéance), option 7, puis ouvrir le classeur dans Excel ou LibreOffice | En-tête, puis toutes les tâches avec les bonnes valeurs ; cellule vide sans échéance | À remplir | À remplir | À remplir |
 | 6 | Export d'une liste vide | Démarrer sans fichier de données, option 7 | « Aucune tâche à exporter : aucun fichier n'a été créé. », sans fichier créé | À remplir | À remplir | À remplir |
 | 7 | Échec d'export | Option 7 vers un dossier inexistant, puis pendant que le classeur est ouvert dans Excel | Message d'échec clair, aucun succès annoncé, une ligne ERROR dans `logs/taskflow.log` | À remplir | À remplir | À remplir |
 | 8 | Journal | Démarrer, ajouter une tâche, saisir un choix invalide, sauvegarder, quitter, puis lire `logs/taskflow.log` | Les événements INFO, WARN et ERROR de l'énoncé (5.1), sans titre de tâche ni saisie, et rien de nouveau dans la console | À remplir | À remplir | À remplir |
-| 9 | Message Log4j | Export avec l'option 7 | Aucun message de Log4j dans la console | À remplir | À remplir | À remplir |
+| 9 | Message Log4j | Export avec l'option 7 | Aucun message de Log4j dans la console | Export avec l'option 7 après l'ajout de log4j-to-slf4j 2.26.1 : aucun message de Log4j dans la console | Réussi | Xavier Manuel Onana Onana |
 
 ## Reproductibilité (énoncé 6.4)
 
