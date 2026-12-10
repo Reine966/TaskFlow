@@ -18,6 +18,7 @@ import taskflow.model.Status;
 import taskflow.model.Task;
 import taskflow.service.DueDateParser;
 import taskflow.service.TaskManager;
+import taskflow.service.TaskSummary;
 import taskflow.storage.TaskStorage;
 
 /**
@@ -94,6 +95,7 @@ public class ConsoleMenu {
             case GERER_ECHEANCE -> manageDueDate();
             case SAUVEGARDER -> saveTasks();
             case EXPORTER -> exportTasks();
+            case ENVOYER_RESUME -> sendSummary();
             case QUITTER -> {
                 if (quit()) {
                     return false;
@@ -195,6 +197,23 @@ public class ConsoleMenu {
             System.out.println("Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel.");
             System.out.println("Aucun fichier n'a été exporté. Vos tâches restent en mémoire : vous pouvez réessayer.");
         }
+    }
+
+    /**
+     * Envoie le résumé des tâches au service de rapports. L'envoi est simulé : aucun appel
+     * réseau. La clé d'accès n'est jamais affichée en entier ni écrite dans le journal.
+     */
+    private void sendSummary() {
+        TaskSummary summary = TaskSummary.of(taskManager.getTasks(), LocalDate.now());
+        System.out.println("Résumé des tâches au " + summary.date() + " :");
+        System.out.println("- " + Status.A_FAIRE.getLabel() + " : " + summary.todoCount());
+        System.out.println("- " + Status.TERMINEE.getLabel() + " : " + summary.doneCount());
+        System.out.println("- En retard : " + summary.overdueCount());
+        System.out.println("Envoi au service de rapports : " + config.getReportsUrl());
+        System.out.println("Clé d'accès : " + config.getMaskedReportsKey());
+        System.out.println("Résumé envoyé (envoi simulé : aucun appel réseau).");
+        LOG.info("Résumé envoyé au service de rapports : {} tâche(s), dont {} en retard",
+                summary.total(), summary.overdueCount());
     }
 
     private void addTask() {

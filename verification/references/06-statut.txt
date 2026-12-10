@@ -8,6 +8,7 @@
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Titre (ou « annuler ») : Priorité (Basse, Normale, Élevée) [Normale] (ou « annuler ») : Échéance (AAAA-MM-JJ) [aucune] (ou « annuler ») : Tâche ajoutée avec l'identifiant 1 : Tache A (priorité Normale, aucune échéance)
 
 === TaskFlow ===
@@ -19,6 +20,7 @@ Votre choix : Titre (ou « annuler ») : Priorité (Basse, Normale, Élevée) [N
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Titre (ou « annuler ») : Priorité (Basse, Normale, Élevée) [Normale] (ou « annuler ») : Échéance (AAAA-MM-JJ) [aucune] (ou « annuler ») : Tâche ajoutée avec l'identifiant 2 : Tache B (priorité Normale, aucune échéance)
 
 === TaskFlow ===
@@ -30,6 +32,7 @@ Votre choix : Titre (ou « annuler ») : Priorité (Basse, Normale, Élevée) [N
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Identifiant de la tâche : Tâche 1 marquée comme terminée : Tache A
 
 === TaskFlow ===
@@ -41,6 +44,7 @@ Votre choix : Identifiant de la tâche : Tâche 1 marquée comme terminée : Tac
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Identifiant de la tâche : La tâche 1 est déjà terminée.
 
 === TaskFlow ===
@@ -52,6 +56,7 @@ Votre choix : Identifiant de la tâche : La tâche 1 est déjà terminée.
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Identifiant de la tâche : Aucune tâche avec l'identifiant 999.
 
 === TaskFlow ===
@@ -63,6 +68,7 @@ Votre choix : Identifiant de la tâche : Aucune tâche avec l'identifiant 999.
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Identifiant de la tâche : Identifiant invalide : « abc ». Saisissez un nombre.
 
 === TaskFlow ===
@@ -74,6 +80,7 @@ Votre choix : Identifiant de la tâche : Identifiant invalide : « abc ». Saisi
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : ID   | Titre   | Priorité | Échéance   | Statut   
 --------------------------------------------------
 1    | Tache A | Normale  | Aucune     | Terminée 
@@ -89,6 +96,7 @@ Total : 2 tâche(s).
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Il existe 2 tâche(s).
 Voulez-vous sauvegarder avant de quitter ? (O/N) : Au revoir!
 [code de sortie : 0]
