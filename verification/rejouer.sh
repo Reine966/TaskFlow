@@ -20,6 +20,20 @@ set -u
 
 cd "$(dirname "$0")"
 DIR="$(pwd)"
+
+# TaskFlow exige la clé RAPPORTS_CLE au démarrage. Elle vient de l'environnement (secret du
+# pipeline) ou du fichier .env local, jamais du dépôt.
+if [ -f "$DIR/../.env" ]; then
+    set -a
+    . "$DIR/../.env"
+    set +a
+fi
+if [ -z "${RAPPORTS_CLE:-}" ]; then
+    echo "RAPPORTS_CLE n'est pas définie : créer le fichier .env à partir de .env.example, ou exporter la variable."
+    exit 1
+fi
+# Chaque scénario part de son propre dossier temporaire : on ignore les chemins éventuels du .env.
+unset TASKFLOW_DONNEES TASKFLOW_EXPORTS
 # La commande est gardée dans un tableau pour que le chemin du projet puisse contenir des espaces.
 if [ -n "${TASKFLOW_CMD:-}" ]; then
     read -r -a CMD <<< "$TASKFLOW_CMD"

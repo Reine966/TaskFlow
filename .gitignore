@@ -13,3 +13,6 @@ taskflow-data.csv.tmp
 # Build Maven et journal
 target/
 logs/
+
+# Configuration locale : contient la clé secrète, ne jamais la versionner (modèle : .env.example)
+.env
