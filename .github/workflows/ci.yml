@@ -1,0 +1,51 @@
+# Pipeline d'intégration continue de TaskFlow.
+# Chaque pull request et chaque push sur main sont construits et testés sur un serveur GitHub.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Le pipeline ne fait que lire le dépôt.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      # Même version de Java que dans le pom.xml (maven.compiler.release) et la documentation.
+      # cache: maven garde ~/.m2/repository d'un run à l'autre, selon le contenu du pom.xml.
+      - name: Installer Java 22 (Temurin) avec le cache Maven
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22'
+          cache: maven
+
+      # Compilation, tests JUnit, rapport JaCoCo et JAR exécutable (target/taskflow-*.jar).
+      - name: Construire et tester (./mvnw -B verify)
+        run: ./mvnw -B verify
+
+      # Le motif taskflow-*.jar exclut original-taskflow-*.jar (JAR sans dépendances laissé par shade).
+      # Le job publier récupère cet artefact : ne pas changer son nom sans le prévenir.
+      - name: Publier le JAR en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target/taskflow-*.jar
+          if-no-files-found: error
+
+      - name: Publier le rapport de couverture en artefact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-couverture-jacoco
+          path: target/site/jacoco/
+          if-no-files-found: warn
