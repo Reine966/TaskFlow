@@ -11,6 +11,7 @@ import java.util.Optional;
 import java.util.Scanner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import taskflow.config.AppConfig;
 import taskflow.export.ExcelExporter;
 import taskflow.model.Priority;
 import taskflow.model.Status;
@@ -40,10 +41,12 @@ public class ConsoleMenu {
 
     private final TaskManager taskManager;
     private final TaskStorage taskStorage;
+    private final AppConfig config;
     private final Scanner scanner;
 
-    public ConsoleMenu(TaskManager taskManager, TaskStorage taskStorage) {
+    public ConsoleMenu(TaskManager taskManager, TaskStorage taskStorage, AppConfig config) {
         this.taskStorage = taskStorage;
+        this.config = config;
         this.taskManager = taskManager;
         this.taskManager.loadTasks(this.taskStorage.load());
         this.scanner = new Scanner(System.in, inputCharset());
@@ -180,7 +183,8 @@ public class ConsoleMenu {
             fileName += XLSX_EXTENSION;
         }
         try {
-            Path file = Path.of(fileName);
+            // Le classeur est écrit dans le dossier taskflow.exports, sauf si le nom saisi contient un chemin absolu
+            Path file = config.getExportsDirectory().resolve(fileName).normalize();
             new ExcelExporter().export(tasks, file);
             LOG.info("Export réussi : {} tâche(s) dans {}", tasks.size(), file);
             System.out.println("Export réussi : " + tasks.size() + " tâche(s) exportée(s) dans "
