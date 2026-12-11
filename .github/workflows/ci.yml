@@ -53,7 +53,9 @@ jobs:
           java -Dstdout.encoding=UTF-8 -jar "$JAR" \
             < "$GITHUB_WORKSPACE/verification/scenarios/02-ajout-valide.txt" > sortie.txt 2>&1 || code=$?
           echo "[code de sortie : $code]" >> sortie.txt
-          diff -u "$GITHUB_WORKSPACE/verification/references/02-ajout-valide.txt" sortie.txt
+          # Les références ont été produites sous Windows (fins de ligne CRLF), le runner Linux
+          # écrit des LF : --strip-trailing-cr ignore seulement cette différence.
+          diff -u --strip-trailing-cr "$GITHUB_WORKSPACE/verification/references/02-ajout-valide.txt" sortie.txt
 
       # Le motif taskflow-*.jar exclut original-taskflow-*.jar (JAR sans dépendances laissé par shade).
       # Le job publier récupère cet artefact : ne pas changer son nom sans le prévenir.
