@@ -33,6 +33,28 @@ jobs:
       - name: Construire et tester (./mvnw -B verify)
         run: ./mvnw -B verify
 
+      # Lance le JAR construit avec un scénario du mini-projet 2 fourni sur l'entrée standard,
+      # dans l'environnement test. La clé vient du secret du dépôt RAPPORTS_CLE (jamais du code).
+      # La sortie est comparée à sa référence avec diff : la moindre différence fait échouer le job.
+      - name: Rejouer le scénario 02-ajout-valide (environnement test)
+        env:
+          APP_ENV: test
+          RAPPORTS_CLE: ${{ secrets.RAPPORTS_CLE }}
+        run: |
+          if [ -z "$RAPPORTS_CLE" ]; then
+            echo "::error::Le secret du dépôt RAPPORTS_CLE n'est pas défini (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          JAR="$(ls "$GITHUB_WORKSPACE"/target/taskflow-*.jar)"
+          # Dossier vide, comme verification/rejouer.sh : aucun fichier de données au départ.
+          TRAVAIL="$(mktemp -d)"
+          cd "$TRAVAIL"
+          code=0
+          java -Dstdout.encoding=UTF-8 -jar "$JAR" \
+            < "$GITHUB_WORKSPACE/verification/scenarios/02-ajout-valide.txt" > sortie.txt 2>&1 || code=$?
+          echo "[code de sortie : $code]" >> sortie.txt
+          diff -u "$GITHUB_WORKSPACE/verification/references/02-ajout-valide.txt" sortie.txt
+
       # Le motif taskflow-*.jar exclut original-taskflow-*.jar (JAR sans dépendances laissé par shade).
       # Le job publier récupère cet artefact : ne pas changer son nom sans le prévenir.
       - name: Publier le JAR en artefact
