@@ -76,14 +76,20 @@ for scenario in scenarios/*.txt; do
         fi
     ) > "$travail/sortie.txt" 2>&1
 
+    # Les références ont été produites sous Windows (fins de ligne CRLF); sous Linux et macOS,
+    # Java écrit des LF. On retire les \r des deux côtés avant de comparer : seule cette
+    # différence est ignorée. (tr existe partout, contrairement à diff --strip-trailing-cr.)
+    tr -d '\r' < "references/$nom.txt" > "$travail/attendu.txt" 2> /dev/null
+    tr -d '\r' < "$travail/sortie.txt" > "$travail/obtenu.txt"
+
     if [ "$MODE" = "--references" ]; then
         cp "$travail/sortie.txt" "references/$nom.txt"
         echo "Référence créée : $nom"
-    elif diff "references/$nom.txt" "$travail/sortie.txt" > /dev/null; then
+    elif diff "$travail/attendu.txt" "$travail/obtenu.txt" > /dev/null; then
         echo "OK     $nom"
     else
         echo "ÉCHEC  $nom"
-        diff "references/$nom.txt" "$travail/sortie.txt"
+        diff "$travail/attendu.txt" "$travail/obtenu.txt"
         echecs=$((echecs + 1))
     fi
 
