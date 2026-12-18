@@ -16,3 +16,6 @@ logs/
 
 # Configuration locale : contient la clé secrète, ne jamais la versionner (modèle : .env.example)
 .env
+
+# Classeurs Excel exportés depuis le conteneur (montage de dossier de compose.yaml)
+exports/

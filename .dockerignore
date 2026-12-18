@@ -1,0 +1,38 @@
+# Fichiers exclus du contexte de construction de l'image TaskFlow.
+# L'image n'a besoin que du JAR exécutable produit par ./mvnw clean package.
+
+# Historique Git et configuration de GitHub
+.git
+.github
+.gitignore
+.gitattributes
+
+# Configuration locale : contient la clé secrète, ne doit jamais entrer dans l'image
+.env
+
+# Sources, documentation et outils de construction (déjà compilés dans le JAR)
+src
+docs
+verification
+.mvn
+mvnw
+mvnw.cmd
+pom.xml
+README.md
+
+# Fichiers produits à l'exécution sur le poste
+out
+logs
+exports
+*.csv
+*.tmp
+*.xlsx
+
+# IDE
+.vscode
+.idea
+*.iml
+
+# Dossier de build : on ne garde que le JAR exécutable (pas original-taskflow-*.jar)
+target/*
+!target/taskflow-*.jar
