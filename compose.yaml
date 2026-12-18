@@ -1,0 +1,36 @@
+# Service TaskFlow pour Docker Compose.
+#
+# Prérequis : le JAR doit exister (./mvnw clean package) et le fichier .env
+# doit être créé à partir de .env.example (cp .env.example .env).
+#
+# TaskFlow lit ses commandes au clavier : on le lance avec
+#   docker compose run --rm taskflow
+# et on fait le ménage, volume des données compris, avec
+#   docker compose down -v
+#
+# Aucune valeur secrète ici : la clé RAPPORTS_CLE vient du fichier .env.
+
+services:
+  taskflow:
+    build: .
+    image: taskflow:1.2.0
+    # Variables du fichier .env (APP_ENV, RAPPORTS_CLE, RAPPORTS_URL...)
+    env_file: .env
+    environment:
+      # Environnement : celui du fichier .env, ou dev s'il n'y est pas défini
+      APP_ENV: ${APP_ENV:-dev}
+      # Fichier de données écrit dans le volume nommé
+      TASKFLOW_DONNEES: /app/donnees/taskflow-data.csv
+      # Classeurs Excel écrits dans le dossier monté depuis le poste
+      TASKFLOW_EXPORTS: /app/exports
+    # Mode interactif (équivalent de docker run -it)
+    stdin_open: true
+    tty: true
+    volumes:
+      # Volume nommé : les tâches (et le journal) survivent à la suppression du conteneur
+      - taskflow-donnees:/app/donnees
+      # Montage de dossier : les exports apparaissent dans ./exports, ignoré par Git
+      - ./exports:/app/exports
+
+volumes:
+  taskflow-donnees:
