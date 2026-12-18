@@ -13,7 +13,7 @@ Tout travail commence par une Issue dans l'onglet *Issues* du dépôt. Une Issue
 
 Chaque Issue est ajoutée au tableau GitHub Projects de l'équipe, qui comporte les colonnes **À faire**, **En cours**, **En revue** et **Terminé**. Une Issue passe dans *En cours* quand sa branche est créée, dans *En revue* quand la pull request est ouverte, et dans *Terminé* automatiquement à la fusion de la pull request (Figure 9.1).
 
-> ![Capture : le tableau GitHub Projects avec ses colonnes et des cartes dans chacune.] (images/tableau_projet.png)
+> ![Capture : le tableau GitHub Projects avec ses colonnes et des cartes dans chacune.] (captures/tableau_projet.png)
 >
 > **Figure 9.1 – Tableau GitHub Projects de l'équipe : chaque carte correspond à une Issue et sa colonne indique son état.**
 
@@ -122,6 +122,6 @@ git pull
 
 La liste des pull requests fusionnées (onglet *Pull requests*, filtre *Closed*, puis *Merged*) montre que chaque changement a suivi ce processus (Figure 9.2).
 
-> ![Capture : l'onglet Pull requests filtré sur les PR fusionnées, avec les coches vertes du pipeline visibles.] (images/liste_merges.png)
+> ![Capture : l'onglet Pull requests filtré sur les PR fusionnées, avec les coches vertes du pipeline visibles.] (captures/liste_merges.png)
 >
 > **Figure 9.2 – Pull requests fusionnées : chacune a passé le pipeline et a été approuvée avant la fusion.**
