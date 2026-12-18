@@ -1,6 +1,6 @@
 # 7. Intégration continue
 
-Chaque modification de TaskFlow est construite et testée automatiquement sur un serveur GitHub, sans dépendre du poste d'un membre de l'équipe. Le pipeline est décrit dans le fichier `.github/workflows/ci.yml` et exécuté par GitHub Actions. Une pull request ne peut être fusionnée dans `main` que si ce pipeline réussit.
+Chaque modification de TaskFlow est construite et testée automatiquement sur un serveur GitHub, sans dépendre du poste d'un membre de l'équipe. Le pipeline est décrit dans le fichier `.github/workflows/ci.yml` et exécuté par GitHub Actions. Une pull request n'est fusionnée dans `main` que si ce pipeline réussit (voir 7.5).
 
 ## 7.1 Déclenchement
 
@@ -64,23 +64,25 @@ Le secret se configure une seule fois dans **Settings > Secrets and variables > 
 
 ## 7.5 La protection de la branche main
 
-La branche `main` est protégée par une règle (**Settings > Branches**) :
+Une règle de protection est définie pour la branche `main` (**Settings > Branches**). Cependant, GitHub ne l'applique pas : le dépôt est **privé** et appartient à un compte gratuit, et GitHub n'applique les règles de protection d'un dépôt privé qu'avec une offre GitHub Team ou Enterprise. La règle est donc affichée « Not enforced » (Figure 7.4).
 
-- toute modification passe par une pull request : aucun push direct sur `main` ;
-- le job `build` doit réussir avant la fusion ;
-- la branche doit être à jour avec `main` avant la fusion.
+En attendant, l'équipe applique la même discipline par convention :
 
-Une pull request dont le pipeline est rouge ne peut donc pas être fusionnée.
+- aucun push direct sur `main` : toute modification passe par une pull request ;
+- une pull request n'est fusionnée que si le job `build` est vert ;
+- une pull request est relue par un autre membre avant la fusion.
 
-![La règle de protection de main](../captures/7-protection-main.png)
+Pour que GitHub bloque lui-même la fusion d'une pull request rouge, il faudrait rendre le dépôt public ou passer à une offre payante.
 
-*Figure 7.4 – La règle de protection de main.*
+![La règle de protection de main, non appliquée](../captures/7-protection-main.jpg)
+
+*Figure 7.4 – La règle de protection de `main` existe, mais elle est marquée « Not enforced » sur ce dépôt privé.*
 
 ## 7.6 Exemple : un pipeline rouge puis vert
 
 La pull request #105 `fix/masque-cle-courte` (Issue #92) montre le pipeline en action. L'anomalie : `AppConfig.getMaskedReportsKey()` affichait en entier une clé de 4 caractères ou moins (`abc` donnait `abc****`).
 
-1. **Premier commit** : un test qui échoue est ajouté dans `AppConfigTest`. Le job `build` est **rouge** : l'étape `./mvnw -B verify` signale `expected: <****> but was: <abc****>`, et la fusion est bloquée.
+1. **Premier commit** : un test qui échoue est ajouté dans `AppConfigTest`. Le job `build` est **rouge** : l'étape `./mvnw -B verify` signale `expected: <****> but was: <abc****>`, et la pull request n'est pas fusionnée.
 2. **Deuxième commit** : la correction (une clé de 4 caractères ou moins n'affiche que `****`). Le job `build` redevient **vert** et la pull request peut être fusionnée.
 
 ![Le pipeline rouge](../captures/7-pipeline-rouge.png)
