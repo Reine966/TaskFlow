@@ -141,9 +141,13 @@ public final class AppConfig {
     }
 
     /**
-     * @return la clé d'accès réduite à ses 4 premiers caractères, suivis de ****
+     * @return la clé d'accès réduite à ses 4 premiers caractères, suivis de ****.
+     *         Une clé de 4 caractères ou moins n'est pas montrée du tout : seul **** est affiché.
      */
     public String getMaskedReportsKey() {
-        return reportsKey.substring(0, Math.min(VISIBLE_KEY_CHARACTERS, reportsKey.length())) + KEY_MASK;
+        if (reportsKey.length() <= VISIBLE_KEY_CHARACTERS) {
+            return KEY_MASK;
+        }
+        return reportsKey.substring(0, VISIBLE_KEY_CHARACTERS) + KEY_MASK;
     }
 }
