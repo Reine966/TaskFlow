@@ -73,3 +73,42 @@ jobs:
           name: rapport-couverture-jacoco
           path: target/site/jacoco/
           if-no-files-found: warn
+
+  # Livraison continue : publie l'image Docker de chaque version validée de main.
+  publier:
+    name: publier
+    # Seulement sur la branche principale, et seulement si build a réussi.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Récupérer le code (Dockerfile)
+        uses: actions/checkout@v4
+
+      # On réutilise le JAR testé par build : on ne reconstruit pas ce qui a été testé.
+      - name: Récupérer le JAR testé par build
+        uses: actions/download-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target
+
+      # Authentification par le jeton fourni par GitHub Actions : aucun mot de passe écrit ici.
+      - name: Se connecter au GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Étiquettes uniques et traçables : version et numéro du run, puis identifiant court du commit.
+      - name: Construire et publier l'image
+        run: |
+          VERSION=$(ls target/taskflow-*.jar | sed -E 's#target/taskflow-(.*)\.jar#\1#')
+          IMAGE=ghcr.io/reine966/taskflow
+          docker build -t "$IMAGE:$VERSION-run${{ github.run_number }}" -t "$IMAGE:sha-${GITHUB_SHA::7}" .
+          docker push --all-tags "$IMAGE"
+          echo "Images publiées : $IMAGE:$VERSION-run${{ github.run_number }} et $IMAGE:sha-${GITHUB_SHA::7}"
