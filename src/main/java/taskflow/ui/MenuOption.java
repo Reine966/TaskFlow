@@ -11,7 +11,8 @@ public enum MenuOption {
     MODIFIER_PRIORITE("4", "Modifier la priorité d'une tâche"),
     GERER_ECHEANCE("5", "Gérer l'échéance d'une tâche"),
     SAUVEGARDER("6", "Sauvegarder"),
-    EXPORTER("7", "Exporter vers Excel");
+    EXPORTER("7", "Exporter vers Excel"),
+    ENVOYER_RESUME("8", "Envoyer le résumé");
 
     private final String code;
     private final String label;

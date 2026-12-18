@@ -55,4 +55,15 @@ public class Task {
     public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
     }
+
+    /**
+     * Indique si la tâche est en retard à la date donnée : elle a une échéance
+     * antérieure à cette date et elle n'est pas terminée. Une tâche dont
+     * l'échéance tombe ce jour-là n'est pas encore en retard.
+     *
+     * @param today la date du jour
+     */
+    public boolean isOverdue(LocalDate today) {
+        return dueDate != null && status != Status.TERMINEE && dueDate.isBefore(today);
+    }
 }

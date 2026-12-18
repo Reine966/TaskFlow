@@ -8,6 +8,7 @@
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Titre (ou « annuler ») : Priorité (Basse, Normale, Élevée) [Normale] (ou « annuler ») : Échéance (AAAA-MM-JJ) [aucune] (ou « annuler ») : Tâche ajoutée avec l'identifiant 1 : Verifier la sauvegarde du serveur (priorité Normale, aucune échéance)
 
 === TaskFlow ===
@@ -19,6 +20,7 @@ Votre choix : Titre (ou « annuler ») : Priorité (Basse, Normale, Élevée) [N
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Il existe 1 tâche(s).
 Voulez-vous sauvegarder avant de quitter ? (O/N) : 
 Au revoir!
