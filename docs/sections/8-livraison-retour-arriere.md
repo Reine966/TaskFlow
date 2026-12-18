@@ -6,9 +6,9 @@
 
 - nom de l'image : `ghcr.io/reine966/taskflow` ;
 - page du paquet : https://github.com/Reine966/TaskFlow/pkgs/container/taskflow ;
-- le paquet est **public** : aucune connexion n'est nécessaire pour récupérer une image.
+- le paquet est **public** : aucune connexion n'est nécessaire pour récupérer une image (figure [[fig:8-paquet-versions]]).
 
-*Figure 8.1 – La page du paquet `taskflow`, avec plusieurs versions publiées. (Capture à ajouter : `docs/captures/8-paquet-versions.png`.)*
+*Figure 8.1 – La page du paquet taskflow : paquet public, avec plusieurs versions publiées et leurs deux étiquettes. (Capture à ajouter : `docs/captures/8-paquet-versions.png`.)*
 
 ## 8.2 Le choix des étiquettes
 
@@ -74,7 +74,7 @@ docker pull ghcr.io/reine966/taskflow:1.2.0-SNAPSHOT-run30
 docker run -it --rm --env-file .env -e TASKFLOW_DONNEES=/app/donnees/taskflow-data.csv -v taskflow-prod:/app/donnees ghcr.io/reine966/taskflow:1.2.0-SNAPSHOT-run30
 ```
 
-Résultat attendu : le menu s'affiche, et l'option 2 montre les mêmes tâches qu'avec la version 1.2.0. Le format du fichier de données n'a pas changé depuis la version 1.0.0, donc chaque version relit les données des autres.
+Résultat attendu (figure [[fig:8-retour-arriere]]) : le menu s'affiche, et l'option 2 montre les mêmes tâches qu'avec la version 1.2.0. Le format du fichier de données n'a pas changé depuis la version 1.0.0, donc chaque version relit les données des autres.
 
 **3. Pour revenir ensuite à la version 1.2.0**, relancer la commande de l'étape 8.3 avec l'étiquette `1.2.0-run35`.
 

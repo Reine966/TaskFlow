@@ -37,7 +37,7 @@ Pour chaque clé, TaskFlow prend la première valeur trouvée, du plus fort au p
 
 ## 5.4 Échouer tôt
 
-TaskFlow vérifie sa configuration **au démarrage**, avant d'afficher le menu. Il s'arrête, avec le code de sortie 1 et un message qui nomme la variable à définir, dans deux cas :
+TaskFlow vérifie sa configuration **au démarrage**, avant d'afficher le menu. Il s'arrête, avec le code de sortie 1 et un message qui nomme la variable à définir (figure [[fig:5-secret-manquant]]), dans deux cas :
 
 - la clé `rapports.cle` est absente ou vide :
 
@@ -53,7 +53,13 @@ Configuration invalide : Environnement inconnu « recette » : définissez la va
 Démarrage interrompu.
 ```
 
-*Figure 5.2 – Le message obtenu quand le secret manque. (Capture à ajouter : `docs/captures/5-secret-manquant.png`.)*
+Pour reproduire ce cas sans modifier `.env`, depuis la racine du dépôt, dans Git Bash :
+
+```
+env -u RAPPORTS_CLE java -jar target/taskflow-1.2.0.jar
+```
+
+*Figure 5.2 – Le message obtenu quand le secret manque : TaskFlow s'arrête et nomme la variable RAPPORTS_CLE. (Capture à ajouter : `docs/captures/5-secret-manquant.png`.)*
 
 ## 5.5 Créer le fichier .env
 
@@ -84,7 +90,14 @@ Pour l'environnement de production, sans modifier `.env` :
 APP_ENV=prod java -jar target/taskflow-1.2.0.jar
 ```
 
-L'adresse du service de rapports change selon l'environnement : elle s'affiche avec la commande de résumé (option 8).
+L'adresse du service de rapports change selon l'environnement : elle s'affiche avec la commande de résumé (option 8). Pour le montrer sans afficher la clé masquée, depuis la racine du dépôt :
+
+```
+printf '8\n0\n' | APP_ENV=dev java -jar target/taskflow-1.2.0.jar | grep -E 'En retard|Envoi'
+printf '8\n0\n' | APP_ENV=prod java -jar target/taskflow-1.2.0.jar | grep -E 'En retard|Envoi'
+```
+
+Résultat attendu (figure [[fig:5-deux-environnements]]) : `Envoi au service de rapports : http://localhost:8080/rapports` en dev, et `https://rapports.example.com/api` en prod. Le même JAR est utilisé dans les deux cas, sans recompiler.
 
 *Figure 5.1 – TaskFlow lancé dans les environnements dev et prod : le résumé affiche deux adresses différentes. (Capture à ajouter : `docs/captures/5-deux-environnements.png`.)*
 

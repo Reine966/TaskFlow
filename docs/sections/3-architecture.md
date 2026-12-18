@@ -55,6 +55,10 @@ TaskFlow/
 
 Certains dossiers et fichiers sont produits localement et ne sont jamais versionnés : `target/` (construction Maven), `logs/` (journal), `.env` (clé secrète locale), `taskflow-data.csv` (données) et le dossier des exports Excel.
 
-La figure 3 montre cette arborescence dans VS Code.
+Les figures [[fig:3-arborescence-vscode-1]] à [[fig:3-arborescence-vscode-3]] montrent cette arborescence dans VS Code : d'abord le code de l'application, puis la configuration et les tests, enfin les fichiers de la racine.
 
-*Figure 3 – L'arborescence du projet TaskFlow 1.2.0 dans VS Code. (Capture à ajouter : `docs/captures/3-arborescence-vscode.png`.)*
+*Figure 3 – L'arborescence dans VS Code (1/3) : .github/workflows et les paquetages du code de l'application. (Capture à ajouter : `docs/captures/3-arborescence-vscode-1.png`.)*
+
+*Figure 3 – L'arborescence dans VS Code (2/3) : les derniers paquetages, la configuration (src/main/resources) et le début des tests. (Capture à ajouter : `docs/captures/3-arborescence-vscode-2.png`.)*
+
+*Figure 3 – L'arborescence dans VS Code (3/3) : les tests, puis les fichiers de la racine (Dockerfile, compose.yaml, .env.example, pom.xml…). (Capture à ajouter : `docs/captures/3-arborescence-vscode-3.png`.)*

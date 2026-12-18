@@ -44,6 +44,6 @@ Ce document décrit **TaskFlow 1.2.0**, étiquette `v1.2.0` du dépôt https://g
 | Koumi Mawulom Ida | kim12koum |
 | Xavier Manuel Onana Onana | OOXM |
 
-La figure 1 montre TaskFlow en marche, avec son menu.
+La figure [[fig:1-menu]] montre TaskFlow en marche, avec son menu.
 
 *Figure 1 – TaskFlow 1.2.0 en marche, menu principal affiché. (Capture à ajouter : `docs/captures/1-menu.png`.)*
