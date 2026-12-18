@@ -11,6 +11,12 @@ Le pipeline `CI` démarre dans deux cas :
 | Ouverture ou mise à jour d'une pull request | `build` | Vérifier la modification **avant** la fusion |
 | Push sur `main` (fusion d'une pull request) | `build`, puis `publier` | Vérifier la version fusionnée, puis publier son image Docker (section 8) |
 
+L'onglet **Actions** du dépôt garde l'historique de tous les runs, sur les pull requests comme sur `main` (Figure 7.1).
+
+![L'onglet Actions et l'historique des runs](../captures/7-onglet-actions.png)
+
+*Figure 7.1 – L'onglet Actions : les runs du pipeline CI sur les pull requests et sur la branche `main`.*
+
 Le pipeline n'a que le droit de lire le dépôt (`permissions: contents: read`). Seul le job `publier` reçoit en plus le droit d'écrire des paquets, pour publier l'image.
 
 ## 7.2 Le job build
@@ -30,7 +36,7 @@ Le pipeline utilise le Maven Wrapper du dépôt : il construit avec la même ver
 
 ![L'étape Construire et tester réussie](../captures/7-build-reussi.png)
 
-*Figure 7.1 – Le journal de l'étape « Construire et tester » : BUILD SUCCESS.*
+*Figure 7.2 – Le journal de l'étape « Construire et tester » : BUILD SUCCESS.*
 
 ## 7.3 Le scénario rejoué avec le secret
 
@@ -47,7 +53,7 @@ Le secret se configure une seule fois dans **Settings > Secrets and variables > 
 
 ![Le secret RAPPORTS_CLE du dépôt](../captures/7-secret-depot.png)
 
-*Figure 7.2 – Le secret RAPPORTS_CLE dans les paramètres du dépôt, valeur masquée.*
+*Figure 7.3 – Le secret RAPPORTS_CLE dans les paramètres du dépôt, valeur masquée.*
 
 ## 7.4 Les artefacts
 
@@ -60,30 +66,30 @@ Le secret se configure une seule fois dans **Settings > Secrets and variables > 
 
 ![Les artefacts du run](../captures/7-artefacts.png)
 
-*Figure 7.3 – Les artefacts d'un run.*
+*Figure 7.4 – Les artefacts d'un run.*
 
 ## 7.5 La protection de la branche main
 
 La branche `main` est protégée par une règle (**Settings > Branches**), appliquée par GitHub :
 
-- **Require a pull request before merging** : aucun push direct sur `main`, toute modification passe par une pull request (Figure 7.4) ;
-- **Require status checks to pass before merging**, avec le check **`build`** : le job `build` doit réussir avant la fusion (Figure 7.5) ;
-- **Require branches to be up to date before merging** : la branche doit être à jour avec `main`, pour que `build` ait testé le code tel qu'il sera fusionné (Figure 7.5) ;
-- **Do not allow bypassing the above settings** : la règle s'applique à tout le monde, y compris la propriétaire du dépôt et les administrateurs ; personne ne peut la contourner (Figure 7.6).
+- **Require a pull request before merging** : aucun push direct sur `main`, toute modification passe par une pull request (Figure 7.5) ;
+- **Require status checks to pass before merging**, avec le check **`build`** : le job `build` doit réussir avant la fusion (Figure 7.6) ;
+- **Require branches to be up to date before merging** : la branche doit être à jour avec `main`, pour que `build` ait testé le code tel qu'il sera fusionné (Figure 7.6) ;
+- **Do not allow bypassing the above settings** : la règle s'applique à tout le monde, y compris la propriétaire du dépôt et les administrateurs ; personne ne peut la contourner (Figure 7.7).
 
 Une pull request dont le pipeline est rouge ne peut donc pas être fusionnée.
 
 ![L'option Require a pull request before merging cochée](../captures/7-protection-main-pr.jpg)
 
-*Figure 7.4 – La règle de `main` exige une pull request avant toute fusion.*
+*Figure 7.5 – La règle de `main` exige une pull request avant toute fusion.*
 
 ![Le check build exigé avant la fusion](../captures/7-protection-main-build.jpg)
 
-*Figure 7.5 – La règle exige la réussite du check `build` et une branche à jour avec `main`.*
+*Figure 7.6 – La règle exige la réussite du check `build` et une branche à jour avec `main`.*
 
 ![L'option Do not allow bypassing the above settings cochée](../captures/7-protection-main-bypass.jpg)
 
-*Figure 7.6 – Personne, administrateurs compris, ne peut contourner la règle.*
+*Figure 7.7 – Personne, administrateurs compris, ne peut contourner la règle.*
 
 ## 7.6 Exemple : un pipeline rouge puis vert
 
@@ -94,11 +100,11 @@ La pull request #105 `fix/masque-cle-courte` (Issue #92) montre le pipeline en a
 
 ![Le pipeline rouge](../captures/7-pipeline-rouge.png)
 
-*Figure 7.7 – Run n° 28 : après le test ajouté, l'étape « Construire et tester » échoue et les étapes suivantes ne sont pas exécutées.*
+*Figure 7.8 – Run n° 28 : après le test ajouté, l'étape « Construire et tester » échoue et les étapes suivantes ne sont pas exécutées.*
 
 ![Le pipeline vert](../captures/7-pipeline-vert.png)
 
-*Figure 7.8 – Run n° 29 : après la correction, toutes les étapes du job build réussissent.*
+*Figure 7.9 – Run n° 29 : après la correction, toutes les étapes du job build réussissent.*
 
 ## 7.7 Que faire quand le pipeline échoue
 
