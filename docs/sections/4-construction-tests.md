@@ -102,7 +102,7 @@ start target/site/jacoco/index.html
 
 Sous macOS : `open target/site/jacoco/index.html`. Sous Linux : `xdg-open target/site/jacoco/index.html`.
 
-Résultat attendu : le navigateur affiche la page d'accueil du rapport JaCoCo, avec un tableau des paquetages (figure [[fig:4-jacoco]]). Pour chaque paquetage, la colonne **Lines** donne le nombre total de lignes, et la colonne **Missed** juste avant elle le nombre de lignes qu'aucun test n'a exécutées. Les colonnes **Cov.** donnent la couverture des instructions et des branches (conditions). Un clic sur un paquetage, puis sur une classe, affiche son code source : les lignes exécutées par les tests sont **en vert**, les lignes jamais exécutées **en rouge**, et les conditions partiellement testées **en jaune**.
+Résultat attendu : le navigateur affiche la page d'accueil du rapport JaCoCo, avec un tableau des paquetages (figure [[fig:4-jacoco-accueil]]). Pour chaque paquetage, la colonne **Lines** donne le nombre total de lignes, et la colonne **Missed** juste avant elle le nombre de lignes qu'aucun test n'a exécutées. Les colonnes **Cov.** donnent la couverture des instructions et des branches (conditions). Un clic sur un paquetage, puis sur une classe, affiche son code source : les lignes exécutées par les tests sont **en vert**, les lignes jamais exécutées **en rouge**, et les conditions partiellement testées **en jaune**.
 
 *Figure 4.2 – La page d'accueil du rapport JaCoCo : couverture de chaque paquetage de TaskFlow. (Capture : `docs/captures/4-jacoco-accueil.png`.)*
 
@@ -127,7 +127,7 @@ L'énoncé demande au moins **70 % de couverture des lignes** pour les classes d
 
 L'objectif de 70 % est atteint. Deux classes ne sont pas couvertes par les tests unitaires : `Main`, qui ne fait que lire la configuration et lancer le menu, et `ExcelExporter`, qui écrit le classeur. `Main` est exécutée à chaque lancement de TaskFlow, donc par chaque scénario de `verification/` et par le pipeline (section 7); l'export est vérifié en lançant l'option 7 (section 6).
 
-La ligne **Total** de la page d'accueil du rapport (figure [[fig:4-jacoco]]) inclut `ConsoleMenu` : 327 lignes non couvertes sur 582, soit 44 % des lignes couvertes (47 % des instructions). Ce total n'est donc pas celui que l'énoncé fixe à 70 %. Dans le rapport, `ConsoleMenu` se trouve dans le paquetage `taskflow.ui` : les 255 lignes non couvertes de ce paquetage sont toutes celles de `ConsoleMenu`. En retirant ses 255 lignes du total (582 − 255 = 327 lignes), il reste 72 lignes non couvertes sur 327, soit 78 % de lignes couvertes, comme dans le tableau ci-dessus.
+La ligne **Total** de la page d'accueil du rapport (figure [[fig:4-jacoco-accueil]]) inclut `ConsoleMenu` : 327 lignes non couvertes sur 582, soit 44 % des lignes couvertes (47 % des instructions). Ce total n'est donc pas celui que l'énoncé fixe à 70 %. Dans le rapport, `ConsoleMenu` se trouve dans le paquetage `taskflow.ui` : les 255 lignes non couvertes de ce paquetage sont toutes celles de `ConsoleMenu`. En retirant ses 255 lignes du total (582 − 255 = 327 lignes), il reste 72 lignes non couvertes sur 327, soit 78 % de lignes couvertes, comme dans le tableau ci-dessus.
 
 ## 4.7 La vérification de bout en bout
 
