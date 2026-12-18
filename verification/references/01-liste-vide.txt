@@ -8,6 +8,7 @@
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Aucune tâche pour le moment.
 
 === TaskFlow ===
@@ -19,5 +20,6 @@ Votre choix : Aucune tâche pour le moment.
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé
 Votre choix : Au revoir!
 [code de sortie : 0]
