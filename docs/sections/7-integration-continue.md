@@ -69,7 +69,7 @@ La branche `main` est protégée par une règle (**Settings > Branches**), appli
 - **Require a pull request before merging** : aucun push direct sur `main`, toute modification passe par une pull request (Figure 7.4) ;
 - **Require status checks to pass before merging**, avec le check **`build`** : le job `build` doit réussir avant la fusion (Figure 7.5) ;
 - **Require branches to be up to date before merging** : la branche doit être à jour avec `main`, pour que `build` ait testé le code tel qu'il sera fusionné (Figure 7.5) ;
-- la règle s'applique à tout le monde, y compris la propriétaire du dépôt : personne ne peut la contourner.
+- **Do not allow bypassing the above settings** : la règle s'applique à tout le monde, y compris la propriétaire du dépôt et les administrateurs ; personne ne peut la contourner (Figure 7.6).
 
 Une pull request dont le pipeline est rouge ne peut donc pas être fusionnée.
 
@@ -81,6 +81,10 @@ Une pull request dont le pipeline est rouge ne peut donc pas être fusionnée.
 
 *Figure 7.5 – La règle exige la réussite du check `build` et une branche à jour avec `main`.*
 
+![L'option Do not allow bypassing the above settings cochée](../captures/7-protection-main-bypass.jpg)
+
+*Figure 7.6 – Personne, administrateurs compris, ne peut contourner la règle.*
+
 ## 7.6 Exemple : un pipeline rouge puis vert
 
 La pull request #105 `fix/masque-cle-courte` (Issue #92) montre le pipeline en action. L'anomalie : `AppConfig.getMaskedReportsKey()` affichait en entier une clé de 4 caractères ou moins (`abc` donnait `abc****`).
@@ -90,11 +94,11 @@ La pull request #105 `fix/masque-cle-courte` (Issue #92) montre le pipeline en a
 
 ![Le pipeline rouge](../captures/7-pipeline-rouge.png)
 
-*Figure 7.6 – Run n° 28 : après le test ajouté, l'étape « Construire et tester » échoue et les étapes suivantes ne sont pas exécutées.*
+*Figure 7.7 – Run n° 28 : après le test ajouté, l'étape « Construire et tester » échoue et les étapes suivantes ne sont pas exécutées.*
 
 ![Le pipeline vert](../captures/7-pipeline-vert.png)
 
-*Figure 7.7 – Run n° 29 : après la correction, toutes les étapes du job build réussissent.*
+*Figure 7.8 – Run n° 29 : après la correction, toutes les étapes du job build réussissent.*
 
 ## 7.7 Que faire quand le pipeline échoue
 
