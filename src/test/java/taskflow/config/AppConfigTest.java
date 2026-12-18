@@ -2,6 +2,7 @@ package taskflow.config;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -144,5 +145,21 @@ class AppConfigTest {
 
         // Assert
         assertEquals("fict****", config.getMaskedReportsKey());
+    }
+
+    @Test
+    @DisplayName("Une clé de 4 caractères ou moins n'apparaît pas : seul le masque est affiché")
+    void cleCourteNApparaitPasDansLaCleMasquee() {
+        // Arrange : une clé fictive de 3 caractères
+        variables.put("RAPPORTS_CLE", "abc");
+
+        // Act
+        AppConfig config = AppConfig.load(variables, parametresD);
+
+        // Assert
+        String cleMasquee = config.getMaskedReportsKey();
+        assertAll(
+                () -> assertFalse(cleMasquee.contains("abc"), cleMasquee),
+                () -> assertEquals("****", cleMasquee));
     }
 }
