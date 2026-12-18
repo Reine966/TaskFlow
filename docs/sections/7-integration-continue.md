@@ -28,9 +28,9 @@ Le job `build` s'exécute sur un serveur Linux (`ubuntu-latest`) neuf à chaque 
 
 Le pipeline utilise le Maven Wrapper du dépôt : il construit avec la même version de Maven que les postes de l'équipe. Aucune option ne saute les tests (pas de `-DskipTests`).
 
-![Le job build réussi](../captures/7-build-reussi.png)
+![L'étape Construire et tester réussie](../captures/7-build-reussi.png)
 
-*Figure 7.1 – Un run réussi du job build et ses étapes.*
+*Figure 7.1 – Le journal de l'étape « Construire et tester » : BUILD SUCCESS.*
 
 ## 7.3 Le scénario rejoué avec le secret
 
@@ -85,11 +85,11 @@ La pull request #105 `fix/masque-cle-courte` (Issue #92) montre le pipeline en a
 
 ![Le pipeline rouge](../captures/7-pipeline-rouge.png)
 
-*Figure 7.5 – Le pipeline rouge après le test qui échoue.*
+*Figure 7.5 – Run n° 28 : après le test ajouté, l'étape « Construire et tester » échoue et les étapes suivantes ne sont pas exécutées.*
 
 ![Le pipeline vert](../captures/7-pipeline-vert.png)
 
-*Figure 7.6 – Le pipeline vert après la correction.*
+*Figure 7.6 – Run n° 29 : après la correction, toutes les étapes du job build réussissent.*
 
 ## 7.7 Que faire quand le pipeline échoue
 
