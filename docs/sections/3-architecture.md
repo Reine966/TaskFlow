@@ -15,6 +15,7 @@ Toutes les classes se trouvent dans `src/main/java/taskflow/`.
 | `taskflow.model` | `Priority`, `Status` | Les valeurs permises : Basse, Normale ou Élevée, et À faire ou Terminée. |
 | `taskflow.service` | `TaskManager` | Gère la liste des tâches en mémoire : ajout, recherche par identifiant, attribution des identifiants. |
 | `taskflow.service` | `DueDateParser` | Valide une échéance au format AAAA-MM-JJ et refuse les dates impossibles, comme le 2026-02-30. |
+| `taskflow.service` | `TaskSummary` | Calcule le résumé des tâches : nombre par statut et nombre de tâches en retard à une date donnée. |
 | `taskflow.storage` | `TaskStorage` | Lit et écrit le fichier de données. L'écriture passe par un fichier temporaire, pour ne jamais laisser un fichier à moitié écrit. |
 | `taskflow.storage` | `TaskLineParser` | Convertit une ligne du fichier en tâche, et vérifie chacun de ses champs. |
 | `taskflow.storage` | `CorruptedDataException` | Signale un fichier de données illisible ou mal formé. |
@@ -33,7 +34,10 @@ TaskFlow/
 │   ├── ISSUE_TEMPLATE/recit-utilisateur.md   modèle d'Issue pour les récits utilisateurs
 │   └── workflows/ci.yml                      pipeline d'intégration et de livraison continues
 ├── .mvn/wrapper/                             réglages du Maven Wrapper
-├── docs/                                     documentation (ce document, et ceux des mini-projets 1 et 2)
+├── docs/
+│   ├── Documentation_TaskFlow.docx           ce document
+│   ├── sections/, captures/                  texte et captures à partir desquels ce document est assemblé
+│   └── build.md, refactoring.md…             documents des mini-projets 1 et 2
 ├── src/
 │   ├── main/java/taskflow/                   code de l'application (classes décrites en 3.1)
 │   ├── main/resources/                       configuration : application*.properties et logback.xml

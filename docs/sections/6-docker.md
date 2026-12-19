@@ -58,7 +58,7 @@ IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
 taskflow:1.2.0   775ab9a9ded3        432MB          116MB
 ```
 
-L'identifiant (`ID`) change à chaque construction (Figure 6.1).
+L'identifiant (`ID`) change à chaque construction (figure [[fig:6-docker-images]]).
 
 ![docker images montre l'image taskflow:1.2.0](../captures/6-docker-images.png)
 
@@ -117,7 +117,7 @@ docker run -it --rm --env-file .env -e APP_ENV=dev \
 
 Dans TaskFlow : ajouter une tâche (choix `1`), sauvegarder (choix `6`), puis quitter (choix `0`). Le conteneur est alors supprimé, grâce à `--rm`.
 
-Relancer **exactement la même commande** : un nouveau conteneur démarre. Le choix `2` affiche la tâche ajoutée au lancement précédent (Figure 6.2).
+Relancer **exactement la même commande** : un nouveau conteneur démarre. Le choix `2` affiche la tâche ajoutée au lancement précédent (figure [[fig:6-volume-taches]]).
 
 ```
 ID   | Titre                   | Priorité | Échéance   | Statut
@@ -161,7 +161,7 @@ Dans TaskFlow : choisir `7`, puis appuyer sur Entrée pour garder le nom propos�
 Export réussi : 1 tâche(s) exportée(s) dans /app/exports/taskflow-export.xlsx.
 ```
 
-Le chemin affiché est celui **dans le conteneur**. Sur le poste, le classeur se trouve dans `TaskFlow/exports/taskflow-export.xlsx` et s'ouvre dans Excel (Figure 6.3).
+Le chemin affiché est celui **dans le conteneur**. Sur le poste, le classeur se trouve dans `TaskFlow/exports/taskflow-export.xlsx` et s'ouvre dans Excel (figure [[fig:6-export-explorateur]]).
 
 ![Le classeur taskflow-export dans le dossier exports](../captures/6-export-explorateur.png)
 
@@ -214,7 +214,7 @@ export MSYS_NO_PATHCONV=1
 docker compose run --rm --build taskflow
 ```
 
-Résultat attendu : Compose construit l'image si nécessaire et crée le conteneur (Figure 6.4), puis le menu de TaskFlow s'affiche (Figure 6.5). Les tâches sauvegardées et les exports se comportent comme en 6.5 et 6.6.
+Résultat attendu : Compose construit l'image si nécessaire et crée le conteneur (figure [[fig:6-compose-run]]), puis le menu de TaskFlow s'affiche (figure [[fig:6-compose-menu]]). Les tâches sauvegardées et les exports se comportent comme en 6.5 et 6.6.
 
 ![docker compose run construit l'image et crée le conteneur](../captures/6-compose-run.png)
 
