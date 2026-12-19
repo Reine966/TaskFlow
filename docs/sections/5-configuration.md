@@ -16,13 +16,22 @@ Ces fichiers se trouvent dans `src/main/resources/`, avec le fichier de base `ap
 
 ## 5.2 Les paramètres
 
-| Clé | Variable d'environnement | Rôle | Valeur par défaut (fichier de base) | dev | test | prod | Obligatoire | Secret |
-|---|---|---|---|---|---|---|---|---|
-| `taskflow.donnees` | `TASKFLOW_DONNEES` | Chemin du fichier de données | `taskflow-data.csv` (dossier de lancement) | défaut | défaut | défaut | Oui (défaut fourni) | Non |
-| `taskflow.exports` | `TASKFLOW_EXPORTS` | Dossier des classeurs Excel | `.` (dossier de lancement) | défaut | défaut | défaut | Oui (défaut fourni) | Non |
-| `rapports.url` | `RAPPORTS_URL` | Adresse du service de rapports | `http://localhost:8080/rapports` | `http://localhost:8080/rapports` | `https://rapports-test.example.com/api` | `https://rapports.example.com/api` | Oui (défaut fourni) | Non |
-| `rapports.cle` | `RAPPORTS_CLE` | Clé d'accès au service de rapports | aucune | aucune | aucune | aucune | **Oui, à fournir** | **Oui** |
-| — | `APP_ENV` | Environnement | `dev` | | | | Non | Non |
+| Clé | Variable d'environnement | Rôle | Obligatoire | Secret |
+|---|---|---|---|---|
+| `taskflow.donnees` | `TASKFLOW_DONNEES` | Chemin du fichier de données | Oui (défaut fourni) | Non |
+| `taskflow.exports` | `TASKFLOW_EXPORTS` | Dossier des classeurs Excel | Oui (défaut fourni) | Non |
+| `rapports.url` | `RAPPORTS_URL` | Adresse du service de rapports | Oui (défaut fourni) | Non |
+| `rapports.cle` | `RAPPORTS_CLE` | Clé d'accès au service de rapports | **Oui, à fournir** | **Oui** |
+| — | `APP_ENV` | Choix de l'environnement (`dev` par défaut) | Non | Non |
+
+Leur valeur dans chaque environnement (« défaut » : la valeur du fichier de base s'applique) :
+
+| Clé | Valeur par défaut (fichier de base) | dev | test | prod |
+|---|---|---|---|---|
+| `taskflow.donnees` | `taskflow-data.csv` (dossier de lancement) | défaut | défaut | défaut |
+| `taskflow.exports` | `.` (dossier de lancement) | défaut | défaut | défaut |
+| `rapports.url` | `http://localhost:8080/rapports` | `http://localhost:8080/rapports` | `https://rapports-test.example.com/api` | `https://rapports.example.com/api` |
+| `rapports.cle` | aucune | aucune | aucune | aucune |
 
 La variable d'environnement d'une clé est son nom en majuscules, avec `_` à la place du point : `rapports.url` donne `RAPPORTS_URL`.
 

@@ -16,8 +16,8 @@ Chaque image publiée porte **deux étiquettes uniques et traçables**, et jamai
 
 | Étiquette | Exemple | Ce qu'elle permet de retrouver |
 |---|---|---|
-| `<version>-run<numéro du run>` | `1.2.0-run35` | La version de TaskFlow (celle du `pom.xml`) et le run du pipeline qui l'a produite |
-| `sha-<identifiant court du commit>` | `sha-fd20069` | Le commit exact de la branche principale |
+| `<version>-run<numéro du run>` | `1.2.0-run46` | La version de TaskFlow (celle du `pom.xml`) et le run du pipeline qui l'a produite |
+| `sha-<identifiant court du commit>` | `sha-18efa19` | Le commit exact de la branche principale |
 
 Les images produites pendant le développement portent une version `1.2.0-SNAPSHOT` (par exemple `1.2.0-SNAPSHOT-run44`). L'image de la livraison porte la version `1.2.0`.
 
@@ -45,15 +45,15 @@ Ouvrir ensuite `~/taskflow/.env` dans un éditeur, puis compléter la ligne `RAP
 **2. Récupérer l'image** de la version voulue, depuis `~/taskflow` :
 
 ```
-docker pull ghcr.io/reine966/taskflow:1.2.0-run35
+docker pull ghcr.io/reine966/taskflow:1.2.0-run46
 ```
 
-Résultat attendu : `Status: Downloaded newer image for ghcr.io/reine966/taskflow:1.2.0-run35`.
+Résultat attendu : `Status: Downloaded newer image for ghcr.io/reine966/taskflow:1.2.0-run46`.
 
 **3. Lancer TaskFlow**, avec la configuration et un volume nommé pour les données, depuis `~/taskflow` :
 
 ```
-docker run -it --rm --env-file .env -e TASKFLOW_DONNEES=/app/donnees/taskflow-data.csv -v taskflow-prod:/app/donnees ghcr.io/reine966/taskflow:1.2.0-run35
+docker run -it --rm --env-file .env -e TASKFLOW_DONNEES=/app/donnees/taskflow-data.csv -v taskflow-prod:/app/donnees ghcr.io/reine966/taskflow:1.2.0-run46
 ```
 
 Résultat attendu : le menu de TaskFlow s'affiche. Les tâches sauvegardées (option 6) sont écrites dans le volume `taskflow-prod`, et elles restent après la fermeture du conteneur.
@@ -76,7 +76,7 @@ docker run -it --rm --env-file .env -e TASKFLOW_DONNEES=/app/donnees/taskflow-da
 
 Résultat attendu (figure [[fig:8-retour-arriere]]) : le menu s'affiche, et l'option 2 montre les mêmes tâches qu'avec la version 1.2.0. Le format du fichier de données n'a pas changé depuis la version 1.0.0, donc chaque version relit les données des autres.
 
-**3. Pour revenir ensuite à la version 1.2.0**, relancer la commande de l'étape 8.3 avec l'étiquette `1.2.0-run35`.
+**3. Pour revenir ensuite à la version 1.2.0**, relancer la commande de l'étape 8.3 avec l'étiquette `1.2.0-run46`.
 
 *Figure 8.2 – Le passage de la version 1.2.0 à la version précédente, avec les mêmes tâches. (Capture à ajouter : `docs/captures/8-retour-arriere.png`.)*
 
