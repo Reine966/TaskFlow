@@ -17,9 +17,9 @@ Chaque image publiée porte **deux étiquettes uniques et traçables**, et jamai
 | Étiquette | Exemple | Ce qu'elle permet de retrouver |
 |---|---|---|
 | `<version>-run<numéro du run>` | `1.2.0-run35` | La version de TaskFlow (celle du `pom.xml`) et le run du pipeline qui l'a produite |
-| `sha-<identifiant court du commit>` | `sha-d89feed` | Le commit exact de la branche principale |
+| `sha-<identifiant court du commit>` | `sha-fd20069` | Le commit exact de la branche principale |
 
-Les images produites pendant le développement portent une version `1.2.0-SNAPSHOT` (par exemple `1.2.0-SNAPSHOT-run30`). L'image de la livraison porte la version `1.2.0`.
+Les images produites pendant le développement portent une version `1.2.0-SNAPSHOT` (par exemple `1.2.0-SNAPSHOT-run44`). L'image de la livraison porte la version `1.2.0`.
 
 ## 8.3 Installer une version publiée
 
@@ -65,13 +65,13 @@ Si la dernière version pose problème, on relance simplement l'**image précéd
 **1. Récupérer la version précédente**, depuis `~/taskflow` :
 
 ```
-docker pull ghcr.io/reine966/taskflow:1.2.0-SNAPSHOT-run30
+docker pull ghcr.io/reine966/taskflow:1.2.0-SNAPSHOT-run44
 ```
 
 **2. La lancer avec le même volume `taskflow-prod`**, depuis `~/taskflow` :
 
 ```
-docker run -it --rm --env-file .env -e TASKFLOW_DONNEES=/app/donnees/taskflow-data.csv -v taskflow-prod:/app/donnees ghcr.io/reine966/taskflow:1.2.0-SNAPSHOT-run30
+docker run -it --rm --env-file .env -e TASKFLOW_DONNEES=/app/donnees/taskflow-data.csv -v taskflow-prod:/app/donnees ghcr.io/reine966/taskflow:1.2.0-SNAPSHOT-run44
 ```
 
 Résultat attendu (figure [[fig:8-retour-arriere]]) : le menu s'affiche, et l'option 2 montre les mêmes tâches qu'avec la version 1.2.0. Le format du fichier de données n'a pas changé depuis la version 1.0.0, donc chaque version relit les données des autres.
